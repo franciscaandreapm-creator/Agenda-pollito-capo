@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<!-- Pollito Capo. Creado por F. Piñeira Muñoz -->
+<html lang="es"><head><meta charset="utf-8"><title>Pollito Capo</title>
+<meta name="claude:search" content="Agenda-juego personal en español con calendario hasta 2035, feriados chilenos, bienestar, ejercicios de calma, música, consultas de leyes y guías con dibujos. Tonos pasteles azules, verdes y amarillos.">
+<meta name="author" content="F. Piñeira Muñoz"><meta name="apple-mobile-web-app-title" content="Pollito Capo"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Agenda-juego para organizar el día, cuidarse y aprender italiano.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#cfe5f7"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png">
+<style>
+:root{color-scheme:light;--ln:#2f4a63;--ink:#21394f;--sua:#4d6579;--azul:#cfe5f7;--azul2:#a9d3f0;--verde:#d3eccf;--verde2:#a8d8a0;--ama:#fdf0bf;--ama2:#f8df76;--cre:#f8fbf5;--ac:#1d5f8f;--rojo:#a8463c;--r:18px}
+html{font-size:17px}html[data-letra="1"]{font-size:19.5px}html[data-letra="2"]{font-size:22px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--cre);color:var(--ink);font:600 1rem/1.5 Nunito,'Trebuchet MS',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:'Lilita One','Trebuchet MS',sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem)}h2{font-size:1.4rem}h3{font-size:1.12rem}p{margin:0}ul,ol{margin:0;padding-left:1.3em}a{color:var(--ac)}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+svg{display:block}.sua{color:var(--sua)}.peq{font-size:.88rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:9px 20px;border:2.5px solid var(--ln);border-radius:16px;background:var(--ama2);color:var(--ink);font-weight:900;box-shadow:0 4px 0 var(--ln);text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ln)}.btn.b{background:#fff}.btn.v{background:var(--verde2)}.btn.a{background:var(--azul2)}.btn.s{min-height:42px;padding:5px 14px;font-size:.92rem;border-radius:13px;box-shadow:0 3px 0 var(--ln)}
+.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.pila{display:grid;gap:16px}.crece{flex:1}
+.caja{background:#fff;border:2.5px solid var(--ln);border-radius:var(--r);padding:18px}.caja.az{background:var(--azul)}.caja.ve{background:var(--verde)}.caja.am{background:var(--ama)}
+.dos{display:grid;gap:16px}@media(min-width:760px){.dos{grid-template-columns:1fr 1fr}}
+label.camp{display:grid;gap:5px;font-weight:800}
+input[type=text],input[type=password],input[type=time],input[type=date],input[type=number],input[type=search],textarea,select{width:100%;min-height:48px;padding:9px 13px;border:2.5px solid var(--ln);border-radius:14px;background:#fff;font-weight:600}
+textarea{resize:vertical;min-height:92px}input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--ac)}input[type=range]{width:100%;accent-color:var(--ac);min-height:36px}
+.err{color:var(--rojo);font-weight:800}
+.chip{min-height:44px;padding:6px 15px;border:2.5px solid var(--ln);border-radius:14px;background:#fff;font-weight:800}.chip[aria-pressed=true]{background:var(--azul2);box-shadow:inset 0 0 0 2px #fff}
+/* entrada */
+.entrada{min-height:100vh;min-height:100dvh;display:grid;background:linear-gradient(#cfe5f7,#eaf5e2)}
+.entrada .escena{height:36vh;min-height:230px;border-bottom:2.5px solid var(--ln);overflow:hidden}.entrada .escena svg{width:100%;height:100%}
+.entrada .form{padding:24px 18px 40px;width:100%;max-width:520px;margin:auto}
+.marca{display:flex;align-items:center;gap:12px}.marca svg{width:74px;height:74px;flex:none}
+@media(min-width:900px){.entrada{grid-template-columns:1.15fr 1fr}.entrada .escena{height:100vh;border:0;border-right:2.5px solid var(--ln)}}
+/* cabecera y menú */
+#cab{position:sticky;top:0;z-index:9;background:var(--azul);border-bottom:2.5px solid var(--ln);display:flex;align-items:center;gap:8px;padding:7px 14px;height:64px}
+#cab .yo{display:flex;align-items:center;gap:9px;background:none;border:0;padding:0;text-align:left;margin-right:auto;font-weight:900;line-height:1.15}
+#cab .yo b{font:400 1.15rem 'Lilita One','Trebuchet MS',sans-serif;display:block}.yo svg{width:46px;height:46px;flex:none}
+#cab .bt{height:46px;min-width:46px;border:2.5px solid var(--ln);border-radius:13px;background:#fff;font-weight:900;padding:0 11px;display:flex;align-items:center;justify-content:center;gap:7px}#cab .bt[aria-pressed=true]{background:var(--verde2)}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#nav{position:fixed;inset:auto 0 0;z-index:9;background:#fff;border-top:2.5px solid var(--ln);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+#nav button{border:0;background:none;border-radius:13px;min-height:54px;font-size:.76rem;font-weight:800;display:grid;justify-items:center;align-content:center;gap:2px;padding:2px}
+#nav [aria-current]{background:var(--ama2)}#nav .extra{display:none}
+main{padding:22px 16px 110px;max-width:1080px;margin:auto}
+@media(max-width:520px){#cab .txt{display:none}}
+@media(min-width:900px){#nav{inset:64px auto 0 0;width:196px;grid-template-columns:1fr;align-content:start;gap:3px;border-top:0;border-right:2.5px solid var(--ln);padding:12px 9px;overflow:auto}#nav button{display:flex;justify-content:flex-start;gap:11px;min-height:48px;font-size:.97rem;padding:4px 11px;text-align:left}#nav .extra{display:flex}#nav .mas{display:none}body.dentro{padding-left:196px}body.dentro #cab{margin-left:-196px}main{padding:28px 28px 60px}}
+/* mi día */
+.hero{display:grid;border:2.5px solid var(--ln);border-radius:22px;overflow:hidden;background:var(--ama)}
+.hero .escena{height:270px;border-bottom:2.5px solid var(--ln)}.hero .escena svg{width:100%;height:100%}.hero .msj{padding:20px;display:grid;gap:10px;align-content:center}
+.hero .msj blockquote{margin:0;font-size:1.18rem;line-height:1.45;font-weight:700}
+@media(min-width:760px){.hero{grid-template-columns:1.1fr 1fr}.hero .escena{height:100%;min-height:330px;border-bottom:0;border-right:2.5px solid var(--ln)}}
+.lista{list-style:none;padding:0;display:grid;gap:8px}.lista li{display:flex;gap:11px;align-items:center;background:var(--cre);border-radius:12px;padding:8px 11px}.lista .hecho{text-decoration:line-through;color:var(--sua)}.lista .x{margin-left:auto;border:0;background:none;min-width:40px;min-height:40px;font-weight:900;border-radius:10px}
+.barra{height:18px;border:2.5px solid var(--ln);border-radius:99px;background:#fff;overflow:hidden}.barra i{display:block;height:100%;background:var(--verde2)}
+/* calendario */
+.sem{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.sem>b{text-align:center;font-size:.82rem}
+.dia{border:2px solid #b7cbdb;border-radius:12px;background:#fff;min-height:58px;padding:5px;text-align:left;font-weight:800;display:flex;flex-direction:column;gap:2px;overflow:hidden;line-height:1.15}
+.dia small{font-size:.68rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.dia.fer{background:var(--ama);border-color:#c9a640}.dia.fin{background:#f1f6f8}.dia.fer.fin{background:var(--ama)}.dia.hoy{border:3px solid var(--ac)}
+.dia .n{background:var(--verde);border-radius:6px;padding:1px 5px}@media(min-width:760px){.dia{min-height:88px}.dia small{font-size:.78rem}}
+@media(max-width:560px){.dia small{display:none}.dia .pt{display:block}}.pt{display:none;width:9px;height:9px;border-radius:9px;background:var(--ac)}
+.anio{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}.mini{border:2.5px solid var(--ln);border-radius:16px;background:#fff;padding:11px}.mini h3 button{border:0;background:none;padding:4px;min-height:36px}
+.mini .g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;font-size:.8rem;text-align:center}.mini .g button{border:0;background:none;padding:0;min-height:28px;border-radius:7px;font-weight:700}.mini .g .fer{background:var(--ama2)}.mini .g .con{box-shadow:inset 0 -3px 0 var(--ac)}.mini .g .hoy{background:var(--ac);color:#fff}
+dialog{border:2.5px solid var(--ln);border-radius:22px;padding:20px;width:min(560px,94vw);max-height:92vh;color:var(--ink);background:var(--cre)}dialog::backdrop{background:#21394f88}
+/* tarjetas */
+.tarj{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(245px,1fr))}.tarj>button,.tarj>a{color:inherit;text-decoration:none;text-align:left;border:2.5px solid var(--ln);border-radius:var(--r);background:#fff;padding:16px;font-weight:700;display:grid;gap:8px;align-content:start}
+.tarj>:nth-child(3n+1){background:var(--azul)}.tarj>:nth-child(3n+2){background:var(--verde)}.tarj>:nth-child(3n){background:var(--ama)}
+.muestras{display:flex;flex-wrap:wrap;gap:9px}.muestras button{width:46px;height:46px;border-radius:50%;border:2.5px solid var(--ln);padding:0}.muestras [aria-pressed=true]{outline:4px solid var(--ac);outline-offset:2px}
+#aviso{position:fixed;left:50%;bottom:94px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:14px;padding:11px 18px;z-index:99;transition:.25s;max-width:92vw;text-align:center}#aviso.ver{opacity:1;transform:translate(-50%,0)}
+.cola{transform-box:fill-box;transform-origin:0 100%;animation:cola .7s ease-in-out infinite alternate}@keyframes cola{to{transform:rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* bienestar */
+.caras{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.caras button{border:2.5px solid var(--ln);border-radius:16px;background:#fff;padding:9px 2px;font-weight:800;font-size:.85rem;display:grid;justify-items:center;gap:4px}.caras svg{width:min(58px,100%)}.caras [aria-pressed=true]{background:var(--ama2);box-shadow:inset 0 0 0 3px #fff}
+.tabla{overflow-x:auto}.tabla table{border-collapse:collapse;width:100%;min-width:480px}.tabla th,.tabla td{padding:7px;text-align:center;border-bottom:1.5px solid #d5e2ea}.tabla td svg{width:34px;margin:auto}
+/* calma */
+.globo{width:min(290px,76vw);aspect-ratio:1;border-radius:50%;margin:18px auto;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 30%,#fff,#a9d3f0 75%);border:2.5px solid var(--ln);transform:scale(.62);transition:transform linear}.globo b{font:400 1.7rem 'Lilita One',sans-serif}
+/* guías */
+.pasos{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}.paso{border:2.5px solid var(--ln);border-radius:var(--r);background:#fff;overflow:hidden;display:flex;flex-direction:column}.paso>svg{width:100%;background:var(--azul);border-bottom:2.5px solid var(--ln)}.paso:nth-child(3n+2)>svg{background:var(--verde)}.paso:nth-child(3n)>svg{background:var(--ama)}
+.paso div{padding:14px;display:grid;grid-template-columns:42px 1fr;gap:11px;align-items:start}.num{width:42px;height:42px;border-radius:50%;background:var(--ama2);border:2.5px solid var(--ln);display:grid;place-content:center;font:400 1.25rem 'Lilita One',sans-serif}
+details.caja summary{cursor:pointer;font-weight:900;font-size:1.06rem}details.caja[open] summary{margin-bottom:10px}
+@media print{#cab,#nav,.noimp,#aviso{display:none!important}body.dentro{padding:0}main{padding:0;max-width:none}.pasos{grid-template-columns:1fr 1fr}.paso{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media(min-width:900px){#nav button{align-items:center}}
+@media(max-width:520px){#cab{gap:6px;padding:7px 10px}#cab .yo{min-width:0;flex:1;overflow:hidden}#cab .yo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cab .yo b{font-size:1rem}#cab .yo svg{width:40px;height:40px}#cab .bt{padding:0 8px;gap:4px;font-size:.92rem}#cab #bSal .ic{width:19px}}
+.pila{align-content:start}.entrada .form{align-content:center}
+.firma{text-align:center;font-weight:800;color:var(--sua);font-size:.88rem;padding-top:22px}
+@media(max-width:899px){#nav button{font-size:12.5px}}
+@media(max-width:520px){html[data-letra="2"] #cab{font-size:17px}html[data-letra="2"] #cab .yo b{font-size:16px}.caras{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}#aviso{width:max-content;bottom:88px;font-size:16px}#cab .yo .peq{font-size:14px}}
+#atr{position:sticky;top:74px;z-index:8;margin-bottom:14px}
+</style></head><body><div id="app"></div><div id="aviso" role="status"></div>
+<noscript>Para usar Pollito Capo necesitas activar JavaScript.</noscript>
+<script>
+'use strict';
+const LN='#2f4a63';
+const osc=(h,f=.82)=>'#'+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(h.slice(i,i+2),16)*f)).toString(16).padStart(2,'0')).join('');
+const estr=(x,y,r,c='#f2c84b')=>`<path transform="translate(${x} ${y}) scale(${r/10})" d="M0-10L2.900-3.500 10-3 4.700 1.600 6.300 8.600 0 4.800-6.300 8.600-4.700 1.600-10-3-2.900-3.500Z" fill="${c}"/>`;
+const flor=(x,y,r,c='#fff',o=1)=>`<g transform="translate(${x} ${y}) scale(${r/10})" opacity="${o}">${[0,72,144,216,288].map(a=>`<ellipse cy="-6" rx="4" ry="5" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="3" fill="#f2c84b"/></g>`;
+const STR=`stroke="${LN}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+const cipres=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-12" stroke="#8a6a4a" stroke-width="6"/><path d="M0-96C16-60 16-20 0-8-16-20-16-60 0-96Z" fill="#7fb58c"/></g>`;
+function avatar(a){
+  const st=STR,pi=a.piel||PIELES[0],pe=a.pelo||PELOS[0],ac=a.acc||[],has=k=>ac.includes(k),t=a.tenida||'veston',[c1,c2,c3]=[a.c1,a.c2,a.c3];
+  const limb=(d,c,w)=>`<path d="${d}" stroke="${LN}" stroke-width="${w+5}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  const L='M66 162C52 180 45 198 50 216',R='M134 162C150 174 163 168 169 146',Ls='M66 162C60 170 56 177 53 184',Rs='M134 162C142 168 149 170 154 167';
+  const manga={veston:c1,poleron:c1,huaso:'#fbfaf4',lluvia:c1,vampiro:'#fbfaf4',heroe:c1,capitan:c1,astronauta:c2}[t],corta={florida:c1,rayada:c2}[t];
+  const brazo=(d,s)=>manga?limb(d,manga,t==='astronauta'?25:20):limb(d,pi,14)+limb(s,corta,21);
+  const guante=t==='astronauta'?c1:t==='heroe'?c2:pi,mano=(x,y)=>`<circle cx="${x}" cy="${y}" r="10.500" fill="${guante}" ${st}/>`;
+  // piernas y zapatos
+  const pant=t==='astronauta'?c2:c3,zc={astronauta:c3,heroe:c2,huaso:'#4b3a34',rayada:'#fbfaf4',florida:'#fbfaf4',poleron:'#fbfaf4'}[t]||'#4a3b38';
+  const piernas=`<path d="M64 206H136L141 304H105L100 238 95 304H59Z" fill="${pant}" ${st}/><path d="M80 222L77 300M120 222L123 300" stroke="#fff" opacity=".18" stroke-width="2"/>`;
+  const zap=`<path d="M56 315C56 302 67 298 78 299 91 299 97 304 97 315ZM103 315C103 304 109 299 122 299 133 298 144 302 144 315Z" fill="${zc}" ${st}/>`+(t==='heroe'||t==='astronauta'?`<path d="M60 272H96L95 306H58ZM104 272H140L142 306H105Z" fill="${zc}" ${st}/>`:'');
+  const base=(c,w=0)=>`<path d="M${68-w} 148C80 141 120 141 ${132+w} 148L${137+w} 214H${63-w}Z" fill="${c}" ${st}/>`;
+  const cuelloCam=c=>`<path d="M86 139L76 151 91 162 100 149ZM114 139L124 151 109 162 100 149Z" fill="${c}" ${st}/>`;
+  const boton=ys=>ys.map(y=>`<circle cx="100" cy="${y}" r="2" fill="${LN}"/>`).join('');
+  let atras='',torso='';
+  if(t==='veston')torso=base(c2)+`<path d="M100 160V212" stroke="${LN}" opacity=".4" stroke-width="1.500"/>${boton([176,192])}<rect x="64" y="206" width="72" height="8" fill="#4a3b38"/><rect x="95" y="205" width="10" height="10" rx="2" fill="none" stroke="#f2c84b" stroke-width="2.500"/>
+    <path d="M68 147L86 143 82 250H56ZM132 147L114 143 118 250H144Z" fill="${c1}" ${st}/>${cuelloCam(c2)}<path d="M84 141L66 151 71 166 82 169 90 198 92 160ZM116 141L134 151 129 166 118 169 110 198 108 160Z" fill="${osc(c1,.9)}" ${st}/>
+    <path d="M121 180L125 171 129 177 134 170 136 180Z" fill="#fff" ${st}/><path d="M119 181H138M62 226H76M124 226H138" ${st} fill="none"/>`;
+  if(t==='poleron')torso=base(c1,2)+`<path d="M72 148C72 170 128 170 128 148" fill="none" stroke="${LN}" stroke-width="15" stroke-linecap="round"/><path d="M72 148C72 170 128 170 128 148" fill="none" stroke="${osc(c1,.88)}" stroke-width="10" stroke-linecap="round"/><path d="M90 164V182M110 164V180" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M80 190H120L126 210H74Z" fill="${c2}" ${st}/>`;
+  if(t==='florida')torso=base(c1,2)+[[80,164],[122,170],[84,192],[114,200],[70,206],[129,192]].map(p=>flor(p[0],p[1],8,c2)).join('')+`<path d="M100 158V212" stroke="${LN}" opacity=".5" stroke-width="1.500"/>${boton([172,188,204])}`+cuelloCam(c1);
+  if(t==='rayada')torso=base(c2)+[160,176,192,207].map(y=>`<path d="M${69-(y-150)*.06} ${y}H${131+(y-150)*.06}" stroke="${c1}" stroke-width="7"/>`).join('')+base('none')+`<path d="M82 143C88 158 112 158 118 143" fill="none" stroke="${c1}" stroke-width="6"/>`;
+  if(t==='huaso')torso=base('#fbfaf4')+cuelloCam('#fbfaf4')+`<path d="M58 158C74 144 84 142 88 143L100 166 112 143C116 142 126 144 142 158L146 206H54Z" fill="${c1}" ${st}/>${[70,84,116,130].map((x,i)=>`<path d="M${x} ${i%3?152:156}V205" stroke="${c2}" stroke-width="6"/><path d="M${x+5} ${i%3?153:156}V205" stroke="#fff" stroke-width="2"/>`).join('')}<path d="M54 206H146" ${st}/><path d="M66 208H134V218H66Z" fill="#c84f3f" ${st}/>`;
+  if(t==='lluvia')torso=base(c2)+`<path d="M68 146L100 144 132 146 150 268H50Z" fill="${c1}" ${st}/><path d="M100 160V268" ${st}/>${[176,200,224].map(y=>`<circle cx="107" cy="${y}" r="3.500" fill="#fff" ${st}/>`).join('')}<path d="M62 222H82V238H60ZM118 222H138L140 238H118Z" fill="${osc(c1,.92)}" ${st}/><path d="M74 148C76 170 124 170 126 148" fill="none" stroke="${LN}" stroke-width="15" stroke-linecap="round"/><path d="M74 148C76 170 124 170 126 148" fill="none" stroke="${osc(c1,.92)}" stroke-width="10" stroke-linecap="round"/>`;
+  if(t==='vampiro'){atras=`<path d="M66 148L30 296C44 288 56 300 70 290 84 300 116 300 130 290 144 300 156 288 170 296L134 148Z" fill="${c1}" ${st}/>`;torso=base('#fbfaf4')+`<path d="M69 148L88 143 100 176 112 143 131 148 135 214H65Z" fill="${c2}" ${st}/><path d="M100 178V212" ${st}/>${boton([186,200])}<path d="M66 148C54 130 58 116 64 110 72 126 82 138 96 146ZM134 148C146 130 142 116 136 110 128 126 118 138 104 146Z" fill="#343c50" ${st}/><circle cx="100" cy="153" r="6" fill="#c84f3f" ${st}/>`}
+  if(t==='heroe'){atras=`<path d="M68 146L34 292C60 282 80 300 100 288 120 300 140 282 166 292L132 146Z" fill="${c2}" ${st}/>`;torso=base(c1)+`<path d="M82 156H118L112 182 100 192 88 182Z" fill="#fff6d2" ${st}/>${estr(100,171,12)}<path d="M64 204H136V214H63Z" fill="#f2c84b" ${st}/><circle cx="100" cy="209" r="7" fill="#fff6d2" ${st}/><path d="M72 146C84 156 116 156 128 146" fill="none" stroke="${osc(c2,.85)}" stroke-width="7" stroke-linecap="round"/>`}
+  if(t==='capitan')torso=base(c1)+`<path d="M69 148C80 142 92 142 100 142L118 214H92Z" fill="${c2}" ${st}/><path d="M82 143H118V152H82Z" fill="${osc(c1,.8)}" ${st}/>${estr(120,170,9)}<path d="M64 206H136V215H63Z" fill="#343c50"/><rect x="92" y="204" width="16" height="12" rx="3" fill="#f2c84b" ${st}/><path d="M60 154L76 148M140 154L124 148" stroke="#f2c84b" stroke-width="5" stroke-linecap="round"/>`;
+  if(t==='astronauta')torso=base(c2,5)+`<rect x="78" y="166" width="44" height="30" rx="6" fill="#dbe6ee" ${st}/><circle cx="88" cy="176" r="4" fill="#e8875c"/><circle cx="100" cy="176" r="4" fill="#f2c84b"/><circle cx="112" cy="176" r="4" fill="#8fcf8a"/><path d="M84 188H116" stroke="${c1}" stroke-width="5" stroke-linecap="round"/><path d="M76 147C84 158 116 158 124 147" fill="none" stroke="${LN}" stroke-width="13" stroke-linecap="round"/><path d="M76 147C84 158 116 158 124 147" fill="none" stroke="${c1}" stroke-width="8" stroke-linecap="round"/><path d="M59 206H141" stroke="${c1}" stroke-width="8"/>`;
+  // cuello
+  let cue='';
+  if(has('humita'))cue=`<path d="M100 153L79 143V164ZM100 153L121 143V164Z" fill="#3f6390" ${st}/><path d="M85 147V161M92 150V157M115 147V161M108 150V157M80 153H94M106 153H120" stroke="#cfe5f7" stroke-width="1.500"/><rect x="95" y="147" width="10" height="12" rx="3" fill="#3f6390" ${st}/>`;
+  if(has('corbata'))cue=`<path d="M94 147H106L104 157H96Z" fill="#e8875c" ${st}/><path d="M96 157H104L110 196 100 206 90 196Z" fill="#e8875c" ${st}/><path d="M94 176L107 170M92 190L109 182" stroke="#fff6d2" stroke-width="3"/>`;
+  if(has('bufanda'))cue=`<path d="M72 138C84 154 116 154 128 138L131 151C116 166 84 166 69 151Z" fill="#f6dc6b" ${st}/><path d="M112 156L120 214H102L101 160Z" fill="#8fcfc4" ${st}/><path d="M103 176H115M103 190H117M104 203H118" stroke="#f6dc6b" stroke-width="5"/>`;
+  if(has('credencial'))cue=`<path d="M82 144L98 184M118 144L102 184" stroke="#5f9e7c" stroke-width="5"/><rect x="82" y="182" width="36" height="28" rx="4" fill="#fff" ${st}/><path d="M83 191H117" stroke="#a9d3f0" stroke-width="9"/>${estr(100,203,5)}`;
+  // manos ocupadas
+  let man='',alza='',tras='';
+  if(has('novela'))man=`<g transform="rotate(-8 46 226)"><rect x="22" y="204" width="44" height="42" rx="3" fill="#4a5a78" ${st}/><path d="M29 205V245" stroke="#a9d3f0" stroke-width="3"/><path d="M48 214C40 214 38 220 40 226L43 230V235H53V230L56 226C58 220 56 214 48 214Z" fill="#f4f1e8"/><circle cx="45" cy="223" r="2.500" fill="#4a5a78"/><circle cx="52" cy="223" r="2.500" fill="#4a5a78"/></g>`;
+  if(has('guitarra'))man=`<g transform="rotate(-62 60 206)"><rect x="80" y="198" width="66" height="11" rx="2" fill="#8a5a3a" ${st}/><path d="M144 194H160V213H144Z" fill="#8a5a3a" ${st}/><path d="M86 204C86 184 66 186 60 192 50 178 20 182 20 204S50 230 60 216C66 222 86 224 86 204Z" fill="#f2b84b" ${st}/><circle cx="58" cy="204" r="8" fill="#6b4630"/><path d="M34 204H146" stroke="#fff6d2" stroke-width="2"/><path d="M33 196V212" ${st}/></g>`;
+  if(has('panuelo'))alza=`<path d="M168 130C160 108 176 104 172 84 188 92 196 82 210 90 202 104 212 112 200 124 190 122 182 126 174 134Z" fill="#fff" ${st}/><path d="M178 116C184 108 184 100 190 94" fill="none" stroke="#b9cfe0" stroke-width="2"/>`;
+  if(has('helado'))alza=`<path d="M160 116H184L172 146Z" fill="#f2c27a" ${st}/><circle cx="165" cy="109" r="10" fill="#bfe3b4" ${st}/><circle cx="180" cy="109" r="10" fill="#fff0b0" ${st}/><circle cx="172" cy="96" r="10" fill="#bfe0f5" ${st}/>`;
+  if(has('globo'))tras=`<path d="M171 140C178 90 166 60 178 34" fill="none" stroke="${LN}" stroke-width="2"/><ellipse cx="180" cy="4" rx="27" ry="32" fill="#d9574a" ${st}/><path d="M174 34L180 42 187 34Z" fill="#d9574a" ${st}/><path d="M166-8C168-16 172-20 178-21" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+  if(has('espada'))tras=`<path d="M174 128L196 6" stroke="#a8e6a0" stroke-width="20" stroke-linecap="round" opacity=".5"/><path d="M174 128L196 6" stroke="#eaffde" stroke-width="9" stroke-linecap="round"/><path d="M167 158L175 122" stroke="${LN}" stroke-width="15" stroke-linecap="round"/><path d="M167 158L175 122" stroke="#9aa7b5" stroke-width="10" stroke-linecap="round"/>`;
+  // cabeza
+  const gr=.9,rulos=(ps)=>ps.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${pe}" ${st}/>`).join('')+ps.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]-2}" fill="${pe}"/>`).join('');
+  const lat=`<path d="M49 96C44 82 45 66 52 56 57 62 57 76 55 94ZM151 96C156 82 155 66 148 56 143 62 143 76 145 94Z" fill="${pe}" ${st}/>`;
+  const cab=a.peinado||'corto';let pelo='',peloA='';
+  if(cab==='corto')pelo=`<path d="M49 90C43 48 66 25 100 25S157 48 151 90C147 84 146 74 144 66 138 60 134 54 131 47 122 56 114 43 100 42 86 43 78 56 69 47 66 54 62 60 56 66 54 74 53 84 49 90Z" fill="${pe}" ${st}/><path d="M80 34C92 30 108 30 120 34" stroke="#fff" opacity=".28" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if(cab==='lleno')pelo=`<path d="M48 92C40 42 66 20 100 20S160 42 152 92C148 84 146 72 142 62 126 52 74 52 58 62 54 72 52 84 48 92Z" fill="${pe}" ${st}/><path d="M76 32C90 26 110 26 124 32" stroke="#fff" opacity=".28" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if(cab==='lado')pelo=`<path d="M48 92C42 44 60 20 98 16 132 12 164 36 152 92C148 82 148 70 142 60 116 64 90 56 74 38 72 52 58 62 54 74 52 82 51 88 48 92Z" fill="${pe}" ${st}/><path d="M82 34C96 48 120 54 138 50" stroke="#fff" opacity=".28" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if(cab==='copete')pelo=`<path d="M49 92C44 68 46 50 58 42 50 20 78 6 104 8 136 6 152 22 142 42 154 52 156 70 151 92 147 80 146 70 140 60 120 50 80 50 60 60 54 70 53 80 49 92Z" fill="${pe}" ${st}/><path d="M66 30C80 16 112 16 130 24M72 40C88 28 112 30 126 38" stroke="#fff" opacity=".28" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if(cab==='rulos')pelo=rulos([[52,72,11],[148,72,11],[56,54,13],[144,54,13],[68,38,15],[132,38,15],[86,28,15],[114,28,15],[100,36,14]]);
+  if(cab==='melena'){peloA=`<path d="M46 70C38 108 42 134 54 146H146C158 134 162 108 154 70Z" fill="${pe}" ${st}/>`;pelo=`<path d="M46 100C36 44 62 18 100 18S164 44 154 100C148 84 140 58 104 38 84 60 58 72 46 100Z" fill="${pe}" ${st}/>`}
+  if(cab==='lados')pelo=lat;
+  if(cab==='rapado')pelo=`<path d="M50 84C46 46 68 28 100 28S154 46 150 84C146 70 138 56 126 50 112 45 88 45 74 50 62 56 54 70 50 84Z" fill="${pe}" opacity=".45"/>`;
+  const bb=a.barba||'';let barba='';
+  const cont='M50 88C50 122 70 138 100 138S150 122 150 88C146 98 142 104 132 106 120 101 112 102 100 102S80 101 68 106C58 104 54 98 50 88Z';
+  if(bb==='sombra')barba=`<path d="${cont}" fill="${pe}" opacity=".28"/>`;
+  if(bb==='barba')barba=`<path d="${cont}" fill="${pe}" ${st}/>`;
+  if(bb==='larga')barba=`<path d="M50 88C48 128 74 168 100 172 126 168 152 128 150 88 146 98 142 104 132 106 120 101 112 102 100 102S80 101 68 106C58 104 54 98 50 88Z" fill="${pe}" ${st}/><path d="M88 134C90 148 94 156 98 162M112 134C110 146 108 152 106 158" stroke="#fff" opacity=".25" stroke-width="3" fill="none"/>`;
+  if(bb==='candado')barba=`<path d="M78 124C74 106 84 101 100 101S126 106 122 124C120 138 80 138 78 124Z" fill="${pe}" ${st}/>`;
+  if(bb==='bigote')barba=`<path d="M100 103C92 98 80 102 73 113 84 116 94 114 100 109 106 114 116 116 127 113 120 102 108 98 100 103Z" fill="${pe}" ${st}/>`;
+  const by=bb==='bigote'?119:115,boca=(bb&&bb!=='sombra'&&bb!=='bigote'?`<path d="M84 111C92 108 108 108 116 111 114 122 106 125 100 125S86 122 84 111Z" fill="${pi}"/>`:'')+(a.feliz?`<path d="M86 ${by-2}C92 ${by+13} 108 ${by+13} 114 ${by-2}Z" fill="#a8463c" ${st}/><path d="M89 ${by}H111" stroke="#fff" stroke-width="4"/>`:`<path d="M87 ${by-1}C94 ${by+7} 106 ${by+7} 113 ${by-1}" fill="none" ${st}/>`);
+  const oj=a.ojos||OJOS[0],ojo=x=>`<ellipse cx="${x}" cy="85" rx="8.500" ry="8" fill="#fff"/><circle cx="${x}" cy="85" r="6" fill="${oj}"/><circle cx="${x}" cy="85" r="3" fill="#1f2230"/><circle cx="${x+2.2}" cy="82.500" r="2" fill="#fff"/><path d="M${x-9} 82C${x-5} 75 ${x+5} 75 ${x+9} 82" fill="none" ${st}/>`;
+  let cara=`<ellipse cx="47" cy="88" rx="9" ry="12" fill="${pi}" ${st}/><ellipse cx="153" cy="88" rx="9" ry="12" fill="${pi}" ${st}/><path d="M44 84C48 86 48 92 45 94M156 84C152 86 152 92 155 94" fill="none" stroke="${osc(pi,.8)}" stroke-width="2.500" stroke-linecap="round"/>
+  <path d="M50 78C50 44 72 28 100 28S150 44 150 78C152 118 132 138 100 138S48 118 50 78Z" fill="${pi}" ${st}/><ellipse cx="65" cy="103" rx="10" ry="6" fill="#f2a08a" opacity=".5"/><ellipse cx="135" cy="103" rx="10" ry="6" fill="#f2a08a" opacity=".5"/>
+  ${barba}<g class="ojos">${ojo(79)}${ojo(121)}</g><path d="M66 70C72 65 82 65 89 69M111 69C118 65 128 65 134 70" fill="none" stroke="${osc(pe,.85)}" stroke-width="5" stroke-linecap="round"/><path d="M96 84C93 94 91 99 96 101 99 102.500 103 102 105 99" fill="none" stroke="${osc(pi,.68)}" stroke-width="2.600" stroke-linecap="round"/>${boca}${pelo}`;
+  if(has('lentes'))cara+=`<g fill="#fff" fill-opacity=".16" stroke="#34506e" stroke-width="3.500"><rect x="63" y="73" width="32" height="25" rx="9"/><rect x="105" y="73" width="32" height="25" rx="9"/><path d="M95 83C98 80 102 80 105 83M63 81L51 79M137 81L149 79" fill="none"/></g>`;
+  if(has('sol'))cara+=`<path d="M61 74H96L94 94C90 100 70 100 65 94ZM104 74H139L135 94C130 100 110 100 106 94Z" fill="#34445e" ${st}/><path d="M96 77H104M61 77L50 80M139 77L150 80" ${st}/><path d="M68 78L78 92M112 78L122 92" stroke="#a9d3f0" stroke-width="3" opacity=".7"/>`;
+  if(has('tresd'))cara+=`<path d="M58 72H142V99H108L100 90 92 99H58Z" fill="#fffdf4" ${st}/><rect x="65" y="77" width="25" height="16" rx="3" fill="#e8604f" opacity=".9"/><rect x="110" y="77" width="25" height="16" rx="3" fill="#4fa7d8" opacity=".9"/>`;
+  const S={chupalla:`<ellipse cx="100" cy="46" rx="86" ry="15" fill="#efd58e" ${st}/><path d="M62 44C62 22 66 12 74 10 90 6 110 6 126 10 134 12 138 22 138 44 120 51 80 51 62 44Z" fill="#f5e0a3" ${st}/><path d="M62 34C80 41 120 41 138 34L138 44C120 51 80 51 62 44Z" fill="#4a3b38"/><path d="M28 48C60 56 140 56 172 48" stroke="#d3b262" stroke-width="2" fill="none"/>`,
+   gondolero:`<ellipse cx="100" cy="42" rx="72" ry="13" fill="#f3dfa6" ${st}/><path d="M60 40V14C76 9 124 9 140 14V40C122 47 78 47 60 40Z" fill="#fbeec4" ${st}/><path d="M60 29C80 35 120 35 140 29V40C122 47 78 47 60 40Z" fill="#5b8fc7"/><path d="M138 34L160 56 152 60 134 42Z" fill="#5b8fc7" ${st}/>`,
+   boina:`<path d="M46 52C36 28 66 8 106 10 146 10 166 30 154 48 130 40 74 42 46 52Z" fill="#5f9e7c" ${st}/><path d="M50 52C76 42 128 40 152 48" fill="none" stroke="${osc('#5f9e7c')}" stroke-width="7" stroke-linecap="round"/><path d="M104 10L107 1" ${st}/>`,
+   mago:`<path d="M54 44C70 30 88-10 124-24 116-12 122 10 146 44Z" fill="#5b7fb8" ${st}/><ellipse cx="100" cy="46" rx="72" ry="13" fill="#5b7fb8" ${st}/><path d="M56 41C80 49 122 49 145 41L141 31C120 38 82 38 63 32Z" fill="#f2c84b" ${st}/>${estr(100,16,8)}${estr(116,-4,5,'#fff')}${estr(84,28,4,'#fff')}`};
+  for(const k in S)if(has(k))cara+=S[k];
+  if(has('casco'))cara+=`<circle cx="100" cy="82" r="70" fill="#cfeaf7" fill-opacity=".14" stroke="${LN}" stroke-width="9"/><circle cx="100" cy="82" r="70" fill="none" stroke="#f4f7f8" stroke-width="4.500"/><path d="M52 52C60 38 70 30 82 26" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M168 66V30" ${st}/><circle cx="168" cy="26" r="6" fill="#e8875c" ${st}/>`;
+  return `<g>${peloA}${atras}${piernas}${zap}<path d="M87 126H113V150H87Z" fill="${osc(pi,.94)}" ${st}/>${torso}${mano(50,228)}${brazo(L,Ls)}${man}<g class="saluda">${tras}${mano(171,139)}${brazo(R,Rs)}${alza}</g>${cue}${cara}</g>`;
+}
+function perrita(o){
+  const g=o.edad==='grande',N='#37313a',B='#fffaf3',F='#c8804e',st=`stroke="${LN}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`,ac=o.acc,y=g?-14:0;
+  const orejas=g?`<path d="M42 34C24 20 14-4 20-14 36-14 56 2 62 18Z" fill="${N}" ${st}/><path d="M42 24C32 14 26 2 27-5 36-2 46 8 51 17Z" fill="#a9746a"/><path d="M108 30C124 14 144 2 152 8 152 26 138 42 120 46Z" fill="${N}" ${st}/><path d="M119 32C128 22 138 14 145 13 143 24 134 33 124 38Z" fill="#a9746a"/>`
+   :`<path d="M46 18C24 12 10 30 14 58 18 70 30 66 38 52Z" fill="${N}" ${st}/><path d="M104 18C126 12 140 30 136 58 132 70 120 66 112 52Z" fill="${N}" ${st}/>`;
+  const boca=o.feliz||g?`<path d="M58 66C62 92 88 92 92 66 82 72 68 72 58 66Z" fill="#8e2f46" ${st}/><path d="M66 78C70 90 81 90 84 78 79 74 71 74 66 78Z" fill="#f08a9d"/>`:`<path d="M75 60V67M62 66C66 72 73 72 75 67 77 72 84 72 88 66" fill="none" ${st}/>`;
+  const cuerpo=`<path class="cola" d="M112 150C140 146 148 122 140 104" fill="none" stroke="${LN}" stroke-width="17" stroke-linecap="round"/><path class="cola" d="M112 150C140 146 148 122 140 104" fill="none" stroke="${N}" stroke-width="12" stroke-linecap="round"/>
+  <path d="M46 ${84+y}C30 112 26 150 40 166H112C126 150 120 112 104 ${84+y}Z" fill="${N}" ${st}/><path d="M34 150C30 160 34 168 44 168H58C62 154 50 142 40 142Z" fill="${F}" ${st}/><path d="M116 150C120 160 116 168 106 168H92C88 154 100 142 110 142Z" fill="${F}" ${st}/>
+  <path d="M54 ${84+y}C50 104 58 128 75 134 92 128 100 104 96 ${84+y}Z" fill="${B}"/>
+  <path d="M52 118C50 136 50 150 50 164H70C72 148 72 134 70 122Z" fill="${N}" ${st}/><path d="M98 118C100 136 100 150 100 164H80C78 148 78 134 80 122Z" fill="${N}" ${st}/>
+  <path d="M51 136H71L70 148H50ZM99 136H79L80 148H100Z" fill="${F}"/>
+  <path d="M50 147H70V160C74 172 44 172 46 160ZM100 147H80V160C76 172 106 172 104 160Z" fill="${B}" ${st}/><path d="M55 164V169M62 164V169M88 164V169M95 164V169" stroke="${LN}" stroke-width="1.600"/>`;
+  const cab=`<g class="cabeza">${orejas}<path d="M32 46C32 20 50 8 75 8S118 20 118 46C118 74 98 86 75 86S32 74 32 46Z" fill="${N}" ${st}/>
+  <path d="M35 56C38 74 52 84 66 85 54 76 48 64 48 56ZM115 56C112 74 98 84 84 85 96 76 102 64 102 56Z" fill="${F}"/>
+  <path d="M71 9C73 22 72 34 64 42 50 48 48 64 56 74 66 82 84 82 94 74 102 64 100 48 86 42 78 34 78 22 80 9Z" fill="${B}"/>
+  <ellipse cx="54" cy="27" rx="5.500" ry="4" fill="${F}"/><ellipse cx="96" cy="27" rx="5.500" ry="4" fill="${F}"/>
+  <g class="ojos"><circle cx="53" cy="41" r="8" fill="#7a4a2c"/><circle cx="97" cy="41" r="8" fill="#7a4a2c"/><circle cx="53" cy="41" r="5" fill="#1d1519"/><circle cx="97" cy="41" r="5" fill="#1d1519"/><circle cx="55.500" cy="38" r="2.600" fill="#fff"/><circle cx="99.500" cy="38" r="2.600" fill="#fff"/></g>
+  ${boca}<path d="M63 50C66 45 84 45 87 50 88 58 80 62 75 62S62 58 63 50Z" fill="#241d24"/><ellipse cx="71" cy="50" rx="4" ry="2" fill="#fff" opacity=".5"/>
+  ${ac==='kasa'?`<path d="M18 20L75-24 132 20C100 30 50 30 18 20Z" fill="#ecc985" ${st}/><path d="M75-24L48 24M75-24L75 27M75-24L102 24" stroke="#c99a55" stroke-width="2"/>`:''}
+  ${ac==='onigiri'?`<path d="M75-30C66-30 48 0 48 8 50 16 100 16 102 8 102 0 84-30 75-30Z" fill="#fff" ${st}/><path d="M63-2H87V13H63Z" fill="#39433f"/>`:''}</g>`;
+  const Y=y+2;
+  const cuello=ac==='humita'?`<g transform="translate(75 ${90+Y}) rotate(6)"><path d="M0 0L-22-10V12ZM0 0L22-10V12Z" fill="#c9564e" ${st}/><circle cx="-14" cy="1" r="2.500" fill="#f3b7a8"/><circle cx="14" cy="1" r="2.500" fill="#f3b7a8"/><rect x="-5" y="-6" width="10" height="13" rx="3" fill="#a83f3c" ${st}/></g>`
+   :ac==='panuelo'?`<path d="M46 ${82+Y}C60 ${94+Y} 90 ${94+Y} 104 ${82+Y}L76 ${118+Y}Z" fill="#f7a8bf" ${st}/>${flor(75,99+Y,8,'#fff')}`
+   :ac==='cascabel'?`<path d="M48 ${82+Y}C62 ${95+Y} 88 ${95+Y} 102 ${82+Y}" fill="none" stroke="#d8485b" stroke-width="7" stroke-linecap="round"/><circle cx="75" cy="${98+Y}" r="8" fill="#f2c65a" ${st}/><path d="M75 ${98+Y}V${105+Y}" ${st}/>`
+   :ac==='happi'?`<path d="M44 ${86+Y}C34 ${104+Y} 32 128 34 138H60L66 ${92+Y}ZM106 ${86+Y}C116 ${104+Y} 118 128 116 138H90L84 ${92+Y}Z" fill="#7fa7dc" ${st}/><path d="M66 ${88+Y}L60 138M84 ${88+Y}L90 138" stroke="#fff" stroke-width="5"/>`:'';
+  return `<g transform="translate(0 ${g?16:30})">${cuerpo}${cuello}<g transform="translate(0 ${y})">${cab}</g></g>`;
+}
+// ===== Las perritas de la familia, dibujadas a partir de sus fotos =====
+const PERRAS={
+ mafalda:{n:'Mafalda',o:'paradas',C:'#2b2a33',P:'#d08a45',T:'#d08a45',or:'#2b2a33',oi:'#8a5c43',ojo:'#5b3520',pelu:1,x:112,y:262,s:1.16,
+  cara:`<path d="M34 50C38 62 48 66 56 60 62 54 88 54 94 60 102 66 112 62 116 50 118 80 98 90 75 90S32 80 34 50Z" fill="#d08a45"/><path d="M64 8H86L88 58H62Z" fill="#2b2a33"/><ellipse cx="55" cy="27" rx="6.500" ry="4.500" fill="#d08a45"/><ellipse cx="95" cy="27" rx="6.500" ry="4.500" fill="#d08a45"/>`,
+  pecho:`<path d="M52 98C60 96 66 102 66 110 58 112 52 108 52 98ZM98 98C90 96 84 102 84 110 92 112 98 108 98 98Z" fill="#d08a45"/>`,col:['#5a4334',`<path d="M69 91h12l2 13c-4 6-12 6-16 0z" fill="#7a5a44" stroke="${LN}" stroke-width="2"/>`]},
+ antonia:{n:'Antonia',o:'largas',C:'#fbf6ec',P:'#fbf6ec',T:'#e8d9c2',or:'#3b3130',oi:'#3b3130',ojo:'#4a3a33',pelu:1,x:512,y:266,s:1.14,
+  cara:`<path d="M30 46C28 18 52 6 68 8 66 26 68 42 60 54 52 64 36 62 30 46ZM120 46C122 18 98 6 82 8 84 26 82 42 90 54 98 64 114 62 120 46Z" fill="#96765a"/><path d="M42 40C44 30 58 28 63 38 65 50 52 58 45 51ZM108 40C106 30 92 28 87 38 85 50 98 58 105 51Z" fill="#6f6a6a"/><path d="M38 24l12-6M37 32l9-6M112 24l-12-6M113 32l-9-6" stroke="#5a4334" stroke-width="3" stroke-linecap="round"/><path d="M58 74v.1M64 78v.1M92 74v.1M86 78v.1" stroke="#8d8a88" stroke-width="2.500" stroke-linecap="round"/>`,
+  pecho:'',col:['#d3453d',`<rect x="68" y="85" width="14" height="13" rx="2.500" fill="none" stroke="#c9ced4" stroke-width="3.500"/>`]},
+ haruko:{n:'Haruko',o:'dobladas',C:'#fdfbf6',P:'#fdfbf6',T:'#fdfbf6',or:'#33292a',oi:'#33292a',ojo:'#5b3520',punta:1,x:166,y:400,s:.94,
+  cara:`<path d="M28 50C26 18 50 4 74 7 72 24 74 38 64 48 58 60 60 72 50 82 36 78 28 66 28 50Z" fill="#33292a"/><path d="M36 48C36 32 50 24 62 28 68 40 60 50 58 60 56 70 52 76 46 76 38 68 36 58 36 48Z" fill="#b06a35"/><path d="M122 44C122 28 112 16 102 13 100 26 104 34 106 46 110 56 120 54 122 44Z" fill="#33292a"/><path d="M106 44C106 36 112 34 117 38 118 48 112 54 107 50Z" fill="#b06a35"/>`,
+  pecho:'',ropa:1,col:['#7a5bb5',`<path d="M54 89l2 6M62 92l1 6M86 92l1 6M95 89l1 6" stroke="#e05a5a" stroke-width="4"/>`]},
+ isolina:{n:'Isolina',o:'largas',C:'#fff6e6',P:'#fff6e6',T:'#f1d3a0',or:'#e9bd82',oi:'#e9bd82',ojo:'#7a4a22',pelu:1,sonrie:1,x:492,y:396,s:.98,
+  cara:`<path d="M31 50C30 26 42 14 54 11 46 24 44 38 40 54ZM119 50C120 26 108 14 96 11 104 24 106 38 110 54Z" fill="#f1d3a0"/>`,
+  pecho:`<path d="M62 112l5 7 4-7M79 114l5 7 4-7M70 126l5 7 5-7" fill="none" stroke="#e6cfa6" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>`,col:['#d8566a',`<circle cx="75" cy="100" r="5.500" fill="none" stroke="#9aa5ae" stroke-width="3"/>`]},
+ rize:{n:'Rize',o:'dobladas',C:'#fdfbf6',P:'#fdfbf6',T:'#fdfbf6',or:'#26262c',oi:'#26262c',ojo:'#4a2f22',punta:1,x:334,y:404,s:.88,
+  cara:`<path d="M30 48C28 18 52 6 72 7L70 32C70 44 66 50 58 56 48 64 32 62 30 48ZM120 48C122 18 98 6 80 7L81 32C81 44 84 50 92 56 102 64 118 62 120 48Z" fill="#26262c"/>`,
+  pecho:'',col:null,plato:1},
+ ona:{n:'Ona',antes:1,x:646,y:392,s:.96}};
+const ORDEN=['mafalda','antonia','ona','haruko','isolina','rize'];
+let nClip=0;
+function canina(id,acc,solo){
+  const d=PERRAS[id];if(d.antes)return perrita({edad:'grande',acc:acc||'humita',feliz:1});
+  const st=STR,clip='cp'+(++nClip),tubo=(p,c)=>`<path class="cola" d="${p}" fill="none" stroke="${LN}" stroke-width="${d.pelu?22:13}" stroke-linecap="round"/><path class="cola" d="${p}" fill="none" stroke="${c}" stroke-width="${d.pelu?17:8}" stroke-linecap="round"/>`;
+  const or={paradas:`<path d="M44 34C26 20 14-6 19-18 36-16 56 0 64 16Z" fill="${d.or}" ${st}/><path d="M43 23C33 12 26-2 26-9 36-4 46 6 52 16Z" fill="${d.oi}"/><path d="M106 34C124 20 136-6 131-18 114-16 94 0 86 16Z" fill="${d.or}" ${st}/><path d="M107 23C117 12 124-2 124-9 114-4 104 6 98 16Z" fill="${d.oi}"/>`,
+   largas:`<path d="M50 14C26 8 12 28 14 58 16 78 34 80 42 58Z" fill="${d.or}" ${st}/><path d="M100 14C124 8 138 28 136 58 134 78 116 80 108 58Z" fill="${d.or}" ${st}/>${d.pelu?`<path d="M22 60l4 8M30 62l1 8M128 60l-4 8M120 62l-1 8" stroke="${LN}" stroke-width="2" stroke-linecap="round" opacity=".4"/>`:''}`,
+   dobladas:''}[d.o];
+  const dob=d.o==='dobladas'?`<path d="M56 11C42-2 26 0 20 8 14 18 14 32 18 44 30 40 42 30 48 20Z" fill="${d.or}" ${st}/>${d.punta?`<path d="M15.500 28C15.500 34 16.500 40 18 44 25 41 32 37 37 32 30 28 22 26 15.500 28Z" fill="#fdfbf6" ${st}/>`:''}<path d="M94 11C108-2 124 0 130 8 136 18 136 32 132 44 120 40 108 30 102 20Z" fill="${d.or}" ${st}/>`:'';
+  const y=d.pelu?82:78,mech=d.pelu?`<path d="M40 104l-7 5 6 4-7 6M110 104l7 5-6 4 7 6" fill="none" ${st}/>`:'';
+  const cuerpo=tubo('M112 150C140 146 148 122 140 104',d.C)+`<path d="M46 ${y}C30 112 26 150 40 166H112C126 150 120 112 104 ${y}Z" fill="${d.C}" ${st}/>${mech}
+   <path d="M34 148C28 160 34 168 44 168H60C62 152 50 140 40 140ZM116 148C122 160 116 168 106 168H90C88 152 100 140 110 140Z" fill="${id==='mafalda'?d.P:d.C}" ${st}/>${d.pecho}
+   <path d="M52 116C50 134 50 150 50 164H70C72 148 72 132 70 120ZM98 116C100 134 100 150 100 164H80C78 148 78 132 80 120Z" fill="${d.C}" ${st}/>${id==='mafalda'?`<path d="M50.500 134H71L70 160H50ZM99.500 134H79L80 160H100Z" fill="${d.P}"/>`:''}
+   <path d="M50 152H70V161C74 172 44 172 46 161ZM100 152H80V161C76 172 106 172 104 161Z" fill="${d.P}" ${st}/><path d="M55 165V169M62 165V169M88 165V169M95 165V169" stroke="${LN}" stroke-width="1.600"/>`;
+  const ropa=d.ropa?`<path d="M44 92C32 110 30 130 36 146L56 148 62 128H88L94 148 114 146C120 130 118 110 106 92Z" fill="#f4a6c8" ${st}/><path d="M56 94H94L90 146H60Z" fill="#2f2c33" ${st}/><path d="M35 140l21 3M115 140l-21 3" stroke="#d97fa8" stroke-width="3"/>${[106,120,134].map(k=>`<circle cx="75" cy="${k}" r="3.400" fill="#fff"/>`).join('')}<path d="M46 90C56 106 94 106 104 90" fill="none" stroke="${LN}" stroke-width="13" stroke-linecap="round"/><path d="M46 90C56 106 94 106 104 90" fill="none" stroke="#f4a6c8" stroke-width="8.500" stroke-linecap="round"/>`:'';
+  const col=d.col?`<path d="M47 85C58 98 92 98 103 85" fill="none" stroke="${LN}" stroke-width="12" stroke-linecap="round"/><path d="M47 85C58 98 92 98 103 85" fill="none" stroke="${d.col[0]}" stroke-width="7.500" stroke-linecap="round"/>${d.col[1]}`:'';
+  const ex=acc==='humita'?`<path d="M75 98L54 87V110ZM75 98L96 87V110Z" fill="#5b8fc7" ${st}/><rect x="70" y="91" width="10" height="14" rx="3" fill="#3f6390" ${st}/>`:acc==='panuelo'?`<path d="M46 86C60 98 90 98 104 86L76 124Z" fill="#a8d8a0" ${st}/>${flor(75,104,8,'#fff')}`:acc==='flor'?flor(116,16,17,'#f8df76'):'';
+  const B='#fffdf7',boca=`<path d="M57 66C60 ${d.sonrie?100:92} 90 ${d.sonrie?100:92} 93 66 82 73 68 73 57 66Z" fill="#8e2f46" ${st}/><path d="M65 79C69 ${d.sonrie?100:91} 82 ${d.sonrie?100:91} 85 79 79 75 71 75 65 79Z" fill="#f08a9d"/>`;
+  const ojo=(x)=>`<circle cx="${x}" cy="41" r="8.500" fill="${LN}"/><circle cx="${x}" cy="41" r="7" fill="${d.ojo}"/><circle cx="${x}" cy="41" r="4.400" fill="#1d1519"/><circle cx="${x+2.500}" cy="38" r="2.600" fill="#fff"/>`;
+  const H='M32 46C32 20 50 8 75 8S118 20 118 46C118 74 98 87 75 87S32 74 32 46Z';
+  const cab=`<g class="cabeza">${or}<clipPath id="${clip}"><path d="${H}"/></clipPath><path d="${H}" fill="${d.C}"/><g clip-path="url(#${clip})">${d.cara}${id==='mafalda'?'':`<ellipse cx="75" cy="68" rx="25" ry="20" fill="${B}"/>`}</g><path d="${H}" fill="none" ${st}/>${dob}<g class="ojos">${ojo(53)}${ojo(97)}</g>${boca}<path d="M62 50C65 44 85 44 88 50 89 59 81 63 75 63S61 59 62 50Z" fill="#241d24"/><ellipse cx="71" cy="50" rx="4" ry="2" fill="#fff" opacity=".5"/></g>`;
+  const plato=d.plato&&!solo?`<g transform="translate(75 158)"><path d="M-34-4C-28-18 28-18 34-4Z" fill="#a8703f" ${st}/>${[[-18,-9],[-6,-12],[8,-11],[19,-8],[1,-7]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#c98d54" stroke="#7d5230" stroke-width="1.500"/>`).join('')}<path d="M-40-5H40L30 18H-30Z" fill="#d5dde3" ${st}/><path d="M-28 1L-23 13" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`:'';
+  return `<g transform="translate(0 14)">${cuerpo}${ropa}${col}${cab}${ex}${plato}</g>`}
+const NUEVAS=()=>ORDEN.map(id=>({id,ve:id!=='ona',acc:''}));
+const caraPerra=(p,z=64)=>`<svg viewBox="4 -12 142 118" width="${z}" height="${z*.83}" style="flex:none" role="img" aria-label="${PERRAS[p.id].n}">${canina(p.id,p.acc,1)}</svg>`;
+
+// ===== Utilidades =====
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dos=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${dos(d.getMonth()+1)}-${dos(d.getDate())}`,deIso=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const mas=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),hoy=()=>iso(new Date());
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const May=s=>s[0].toUpperCase()+s.slice(1),fechaLarga=s=>{const d=deIso(s);return`${May(DIAS[d.getDay()])} ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let tAviso;const aviso=t=>{const a=$('#aviso');a.textContent=t;a.classList.add('ver');clearTimeout(tAviso);tAviso=setTimeout(()=>a.classList.remove('ver'),3200)};
+const ICO={dia:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v5M16 2v5"/>',bien:'<path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z"/>',calma:'<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',juegos:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.500 12.500h5M16 11v.1M18.500 14v.1"/>',leyes:'<path d="M12 3v18M7 21h10M4 7h16M4 7l-2 7h6zM20 7l-2 7h6z" transform="scale(.92) translate(1 1)"/>',guias:'<path d="M4 4h7a2 2 0 0 1 2 2v14a3 3 0 0 0-3-2H4zM20 4h-5a2 2 0 0 0-2 2v14a3 3 0 0 1 3-2h4z"/>',musica:'<circle cx="7" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M10 18V6l11-2v12"/>',avatar:'<circle cx="12" cy="8" r="4.500"/><path d="M3 21c1-5 5-7 9-7s8 2 9 7"/>',ayuda:'<circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17.500v.1"/>',mas:'<path d="M4 6h16M4 12h16M4 18h16"/>',salir:'<path d="M10 3H4v18h6M9 12h12M17 8l4 4-4 4"/>'};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+
+// ===== Usuarios y guardado (todo queda en este navegador) =====
+const LS='pollitoCapo.v1',MEM={};
+const lee=(k,s=localStorage)=>{try{return JSON.parse(s.getItem(k))}catch(e){return MEM[k]??null}};
+const pone=(k,v,s)=>{MEM[k]=v;try{(s||localStorage).setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const borra=k=>{delete MEM[k];try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}};
+const cuentas=()=>lee(LS+'.cuentas')||{};
+const clave=u=>u.trim().toLowerCase();
+async function huella(txt,sal){ // la clave nunca se guarda escrita: solo su huella PBKDF2
+  const te=new TextEncoder();
+  if(!window.crypto?.subtle)throw new Error('sin-crypto');
+  const k=await crypto.subtle.importKey('raw',te.encode(txt),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode(sal),iterations:210000},k,256);
+  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+let U=null,S=null,avisoGuardar=false;
+const NUEVO=()=>({v:1,av:{piel:'#fbe0d0',pelo:'#c8562c',ojos:'#5b3a26',peinado:'corto',barba:'',tenida:'veston',c1:'#7fa3cf',c2:'#d6e8f7',c3:'#343c50',acc:['humita']},
+  perras:NUEVAS(),items:[],bien:{},puntos:0,premios:{},letra:0,mus:{pista:0,vol:.5},dudas:[],vioIntro:false});
+function guarda(){if(!U)return;if(!pone(LS+'.datos.'+U,S)&&!avisoGuardar){avisoGuardar=true;aviso('Este navegador no permite guardar. Evita el modo incógnito.')}}
+function abre(u,recordar){U=u;const n=NUEVO(),d=lee(LS+'.datos.'+u)||{};S={...n,...d,av:{...n.av,...d.av},mus:{...n.mus,...d.mus}};S.perras=n.perras.map(p=>({...p,...(S.perras.find(x=>x.id===p.id)||{})}));pone(LS+'.sesion',u,recordar?localStorage:sessionStorage);document.documentElement.dataset.letra=S.letra}
+const nombre=()=>cuentas()[U]?.nombre||U;
+// Huellitas: cada logro se premia una sola vez por día.
+const NIVELES=[[0,'Huevito'],[40,'Pollito curioso'],[120,'Pollito aplicado'],[280,'Pollito elegante'],[550,'Pollito Capo'],[1000,'Capo di tutti i pollitos']];
+const nivel=()=>{let i=0;NIVELES.forEach((n,k)=>{if(S.puntos>=n[0])i=k});return i};
+function premio(id,p,txt){const h=hoy(),k=h+'|'+id;if(S.premios[k])return;const a=nivel();S.premios[k]=1;for(const x in S.premios)if(x.slice(0,10)<iso(mas(new Date(),-7)))delete S.premios[x];S.puntos+=p;guarda();aviso(nivel()>a?`¡Subiste de nivel! Ahora eres ${NIVELES[nivel()][1]} 🐥`:`+${p} huellitas 🐾 ${txt||''}`)}
+
+// ===== Dibujos =====
+const pollito=(c='')=>`<svg class="${c}" viewBox="0 0 120 120" aria-hidden="true"><g ${STR}><path d="M45 104v10M42 114h9M73 104v10M70 114h9" stroke="#e08a2e"/><path d="M18 74C18 46 36 32 60 32s42 16 42 44-18 32-42 32-42-10-42-34z" fill="#fbe07a"/><path d="M22 74c-14 2-14 18-2 20 6 0 10-6 10-12M98 74c14 2 14 18 2 20-6 0-10-6-10-12" fill="#f6cf52"/><path d="M52 66h16l-8 12z" fill="#f2a03d"/><path d="M30 50h26v7c0 11-24 11-26-2zM64 50h26v5c-2 13-26 13-26 2z" fill="#34445e"/><path d="M56 52h8"/><path d="M48 94l12 6 12-6v13l-12-5-12 5z" fill="#7fb6e0"/><path d="M34 34c0-24 8-26 26-22 18-4 26-2 26 22z" fill="#fffdf4"/><path d="M33 26h54v9H33z" fill="#5f9e7c"/><path d="M16 38c12-10 76-10 88 0-14 8-74 8-88 0z" fill="#fffdf4"/></g></svg>`;
+function escena(av,perras,noche,alto){
+  const dib=p=>{const d=PERRAS[p.id];return`<g transform="translate(${d.x} ${d.y}) scale(${d.s})">${canina(p.id,p.acc)}</g>`};
+  const col=(y,c,a)=>`<path d="M0 ${y}C150 ${y-a} 260 ${y+a*.4} 400 ${y-a*.5}S680 ${y-a} 800 ${y}V600H0Z" fill="${c}"/>`;
+  return`<svg viewBox="${alto?'95 0 600 600':'0 0 800 600'}" style="overflow:visible" preserveAspectRatio="xMidYMax ${alto?'meet':'slice'}" role="img" aria-label="Tu avatar con las perritas en la campiña italiana"><defs><linearGradient id="ci" x2="0" y2="1"><stop stop-color="${noche?'#8fb1d8':'#bfe0f5'}"/><stop offset="1" stop-color="#fff6d2"/></linearGradient></defs><path d="M-600-1500H1400V2H-600Z" fill="${noche?'#8fb1d8':'#bfe0f5'}"/><rect width="800" height="600" fill="url(#ci)"/><circle cx="655" cy="105" r="48" fill="${noche?'#fffdf4':'#f8df76'}"/>
+  ${col(345,'#cdeaea',50)}${col(400,'#d3eccf',70)}<g ${STR}><path d="M80 372v-70h70v70z" fill="#fbe9ae"/><path d="M70 304l45-34 45 34z" fill="#e8a77c"/><path d="M160 372V262h34v110z" fill="#fff6d2"/><path d="M154 264l23-30 23 30z" fill="#e8a77c"/><path d="M106 372v-26c0-12 18-12 18 0v26z" fill="#8a6a4a"/></g>${cipres(48,384,1.2)}${cipres(224,378,1)}${cipres(735,390,1.4)}${cipres(684,384,1)}
+  ${col(470,'#a8d8a0',40)}<path d="M0 520H800V600H0Z" fill="#a8d8a0"/>${[[60,560],[120,500],[700,560],[750,510],[620,585],[30,480]].map(p=>flor(p[0],p[1],11,p[0]%4?'#fff':'#f8df76')).join('')}
+  <ellipse cx="400" cy="572" rx="280" ry="14" fill="#2f4a63" opacity=".14"/>${perras.filter(p=>p.ve&&PERRAS[p.id].y<300).map(dib).join('')}<g transform="translate(262 128) scale(1.4)">${avatar({...av,feliz:true})}</g>${perras.filter(p=>p.ve&&PERRAS[p.id].y>=300).map(dib).join('')}</svg>`}
+const retrato=()=>`<svg viewBox="28 -2 144 150" style="background:#fff;border:2.5px solid ${LN};border-radius:50%" aria-hidden="true">${avatar({...S.av,acc:S.av.acc.filter(x=>/lentes|sol|gondolero|boina|chupalla/.test(x))})}</svg>`;
+
+// ===== Feriados de Chile, calculados por ley, 2026 a 2035 =====
+const A0=2026,A1=2035,IRR='irrenunciable';
+// Solsticio de invierno en hora de Chile. Ley 21.357. En 2029 y 2033 cae la noche del 20.
+const SOLST={2026:21,2027:21,2028:20,2029:20,2030:21,2031:21,2032:20,2033:20,2034:21,2035:21};
+function pascua(y){const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,f=(b+8)/25|0,g=(b-f+1)/3|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114;return new Date(y,(n/31|0)-1,n%31+1)}
+const cacheF={};
+function feriados(y){
+  if(cacheF[y])return cacheF[y];const F={},p=(m,d,n,i)=>F[iso(new Date(y,m-1,d))]={n,i},ds=(m,d)=>new Date(y,m-1,d).getDay();
+  // Ley 19.668: martes a jueves pasan al lunes de esa semana; viernes, al lunes siguiente.
+  const lunes=(m,d,n)=>{const w=ds(m,d);p(m,d+(w>=2&&w<=4?1-w:w===5?3:0),n)};
+  p(1,1,'Año Nuevo',IRR);if(ds(1,1)===0)p(1,2,'Feriado por Año Nuevo');
+  const s=pascua(y);F[iso(mas(s,-2))]={n:'Viernes Santo'};F[iso(mas(s,-1))]={n:'Sábado Santo'};
+  p(5,1,'Día del Trabajo',IRR);p(5,21,'Glorias Navales');p(6,SOLST[y],'Pueblos Indígenas');lunes(6,29,'San Pedro y San Pablo');p(7,16,'Virgen del Carmen');p(8,15,'Asunción de la Virgen');
+  p(9,18,'Independencia Nacional',IRR);p(9,19,'Glorias del Ejército',IRR);const w=ds(9,18);if(w===2||w===6)p(9,17,'Feriado de Fiestas Patrias');if(w===3)p(9,20,'Feriado de Fiestas Patrias');
+  lunes(10,12,'Encuentro de Dos Mundos');const o=ds(10,31);if(o===2)p(10,27,'Iglesias Evangélicas');else if(o===3)p(11,2,'Iglesias Evangélicas');else p(10,31,'Iglesias Evangélicas');
+  p(11,1,'Todos los Santos');p(12,8,'Inmaculada Concepción');p(12,25,'Navidad',IRR);return cacheF[y]=F}
+const feriado=s=>{const y=+s.slice(0,4);return y>=A0&&y<=A1?feriados(y)[s]:null};
+
+// ===== Mensaje de cada día: 63 mensajes x 53 cierres. La pareja no se repite hasta después de 2035 =====
+const MSJ=`Eres un gran papá: tu cariño se nota hasta en los días en que no dices nada.
+Hay personas que hacen la vida más liviana. Tú eres una de ellas.
+Ser buen papá no es ser perfecto. Es estar, y tú siempre estás.
+Tu manera de ayudar sin hacer ruido vale más de lo que crees.
+El hijo que fuiste estaría orgulloso del hombre que eres hoy.
+Tener un hermano como tú es tener un lugar seguro en el mundo.
+Lo que has construido con tu esfuerzo se nota en la gente que te quiere.
+Tu risa es de los mejores sonidos de esta casa.
+Hoy no tienes que demostrar nada. Ya eres suficiente.
+Gracias por cada vez que llegaste cansado y aun así preguntaste cómo estábamos.
+Tu bondad deja huella, igual que las patitas de las perritas en el piso recién limpio.
+Las perritas lo tienen clarísimo: eres su persona favorita.
+Eres de esos papás que enseñan con el ejemplo.
+Ser buen hijo también es una forma de grandeza, y tú la tienes.
+En la oficina ven a un gran profesional. En la casa sabemos que además eres un gran ser humano.
+Tu paciencia ha salvado más días de los que imaginas.
+Todo lo que sabes hacer hoy, alguna vez fue nuevo. Hoy también puedes aprender algo.
+Eres un buen hombre, y eso no lo dice un cargo: lo dice la gente que te conoce.
+Descansar también es cumplir. Date un ratito para ti.
+Tu familia tiene suerte de tenerte. Mucha.
+Cuando das un consejo, das también tranquilidad.
+Has sido fuerte muchas veces. Hoy también puedes ser suave contigo.
+El mejor regalo que nos has dado es tu tiempo.
+Como hermano, tu lealtad es de las que no se compran.
+Cada pequeño paso cuenta, sobre todo los que nadie aplaude. Hoy te aplaudimos nosotros.
+Tu forma de tratar bien a todos es tu mejor firma.
+Un día difícil no borra todo lo bueno que eres.
+Si te equivocas hoy, sigues siendo el mismo gran papá de ayer.
+Tienes el don de hacer sentir importantes a los demás.
+Tus abrazos arreglan cosas que las palabras no alcanzan.
+Nos enseñaste a ser buenas personas siéndolo tú primero.
+Eres un amigo de esos que se cuentan con los dedos de una mano.
+Tu curiosidad por aprender es una lección para todos nosotros.
+Hay calma en saber que tú estás cerca.
+El esfuerzo que haces cada mañana no pasa inadvertido.
+Tu honestidad es una herencia que ya nos diste.
+Un paseo, un café y una buena canción: te mereces los tres.
+Lo haces mejor de lo que piensas. De verdad.
+Eres el tipo de persona que uno quisiera tener al lado en un día malo.
+Ser tu familia es un orgullo.
+Si hoy algo pesa, no tienes que cargarlo en soledad. Aquí estamos.
+Tu buen humor ha convertido días comunes en recuerdos.
+Has cuidado a muchos. Hoy cuídate tú con el mismo cariño.
+El mundo necesita más personas como tú, pero nos tocó a nosotros tenerte.
+Tu palabra vale, porque siempre la cumples.
+Qué bien hace tu presencia en una mesa familiar.
+A tus años no les falta nada: tienen historia, humor y corazón.
+Cada vez que creíste en nosotros, nos hiciste más grandes.
+Hay héroes con capa y hay papás con agenda. Tú eres de los segundos.
+Lo que haces por los vecinos de La Florida importa.
+Tu tranquilidad vale más que cualquier pendiente.
+El cariño que diste como hijo sigue vivo en todo lo que haces.
+Gracias por enseñarnos a levantarnos con dignidad y con humor.
+Eres mucho más que tu trabajo, y aun así lo haces de maravilla.
+Hoy puede ser un buen día por una cosa chiquita. Ponle atención.
+Tus manos han trabajado mucho. Que hoy también descansen.
+Tu corazón es tu mejor talento.
+Respira: has superado todos tus días difíciles hasta ahora.
+Contigo, hasta esperar en una fila es entretenido.
+Nadie cuenta las historias como tú.
+Que nunca se te olvide cuánto te queremos.
+Eres raíz y también eres sombra buena: sostienes y cuidas.
+Si hubiera que elegir un papá otra vez, te elegiríamos a ti.`.split('\n');
+const CIERRE=`Forza, papà!|Un paso a la vez. Piano piano.|Hoy, sonríe una vez de más.|Las perritas te mandan un lengüetazo.|Andrà tutto bene: todo saldrá bien.|Tómate un cafecito a nuestra salud.|Ti vogliamo bene: te queremos mucho.|Buona giornata, capo.|Que hoy te toque puro semáforo en verde.|Bravo por llegar hasta aquí.|Respira hondo y dale.|Coraggio, que tú puedes.|Hoy te mereces algo rico.|La dolce vita también es para ti.|Estira la espalda y sigue.|Que nadie te apure la calma.|Con amor, tu familia.|Sei grande: eres grande.|Regálate cinco minutos de sol.|Avanti, capo!|Pon tu canción favorita.|Llama a alguien que quieras.|Che bella persona sei: qué linda persona eres.|Hoy cuenta como un buen día.|Un abrazo apretado.|Toma agüita y sigue brillando.|Pasito a pasito se llega a Roma.|Grazie di esistere: gracias por existir.|Que tengas una linda sorpresa hoy.|Eres nuestro pollito favorito.|Siempre vamos a estar de tu lado.|Sei il migliore: eres el mejor.|Camina un rato con las perritas.|Que hoy la reunión termine temprano.|Baja los hombros y suelta la mandíbula.|Un beso grande.|Con calma y con estilo.|Hoy también lo vas a hacer bien.|Sempre insieme: siempre juntos.|Guarda este mensaje en el corazón.|Que te rías fuerte hoy.|Nada de saltarse el almuerzo.|Tutto passa: todo pasa.|Hoy, sé tu propio mejor amigo.|Estamos orgullosos de ti.|Buongiorno a la mejor persona.|El que va lento también llega.|Date las gracias a ti también.|Con todo nuestro cariño.|Domani è un altro giorno: mañana será otro día.|Ánimo, campeón.|Que descanses bien esta noche.|Un pío de alegría para ti.`.split('|');
+const diaN=s=>Math.round((Date.UTC(...s.split('-').map((x,i)=>i===1?x-1:+x))-Date.UTC(2026,0,1))/864e5);
+const mensaje=s=>{const n=diaN(s);return[MSJ[n%MSJ.length],CIERRE[n%CIERRE.length]]};
+const PAL=`il sole|el sol|la luna|el mar
+la famiglia|la familia|la fiesta|la fama
+il lavoro|el trabajo|el lavado|el labio
+domani|mañana|ayer|domingo
+oggi|hoy|ojo|nunca
+la strada|la calle|la entrada|la escalera
+il cane|el perro|la cana|el canto
+la gioia|la alegría|la joya|la hoja
+il pane|el pan|el paño|la pena
+la forchetta|el tenedor|la horquilla|el horno
+il cucchiaio|la cuchara|el cuchillo|la cocina
+la finestra|la ventana|la fiesta|la siniestra
+la riunione|la reunión|la razón|la región
+l'ufficio|la oficina|el oficio|el edificio
+la legge|la ley|la leche|el legado
+il sindaco|el alcalde|el sindicato|el síndico
+il burro|la mantequilla|el burro|el barro
+salire|subir|salir|saltar
+uscire|salir|usar|unir
+la tranquillità|la tranquilidad|la trampa|la tradición
+il cuore|el corazón|el cuero|la cueva
+la figlia|la hija|la fila|la figura
+il fratello|el hermano|el fraile|el frasco
+la sorella|la hermana|la sorpresa|la sombra
+la camminata|la caminata|la camioneta|la camisa
+il gelato|el helado|la gelatina|el hielo
+la chiave|la clave o llave|el clavo|la chicha
+il compleanno|el cumpleaños|el complemento|la compañía
+sempre|siempre|a veces|también
+grazie mille|muchas gracias|mil gracias a Dios|con gusto
+il pulcino|el pollito|la pulga|el pulso
+l'abbraccio|el abrazo|el brazo|el abrigo
+la primavera|la primavera|la prima|el primero
+la montagna|la montaña|la montura|el monte de piedad
+il viaggio|el viaje|el viejo|el vidrio
+prego|de nada|ruego triste|pregunta
+la colazione|el desayuno|la colación escolar|la colección
+la cena|la cena|la arena|la ciencia
+il formaggio|el queso|el formato|el formulario
+lentamente|lentamente|con lentes|de lado
+il quaderno|el cuaderno|el cuadro|el cuarto
+la penna|el lápiz pasta|la pena|la peña
+il treno|el tren|el trueno|el terreno
+la spiaggia|la playa|la espiga|la espía
+buonanotte|buenas noches (al dormir)|buenas tardes|buen provecho
+la gentilezza|la amabilidad|la gente|la gentileza cara
+imparare|aprender|preparar|comparar
+ricordare|recordar|regalar|recortar
+il gatto|el gato|el gasto|el gallo
+la gallina|la gallina|la galleta|la galería
+il libro|el libro|el libre|la libra
+l'acqua|el agua|el águila|la aguja
+la neve|la nieve|la nave|la nuez
+il ponte|el puente|el poniente|el punto
+la barca|el bote|la barba|la barra
+il consiglio|el consejo|el conejo|el concilio secreto
+il cielo|el cielo|el celo|el hielo
+la voce|la voz|el voceo|la vez
+il sogno|el sueño|el signo|el sonido
+la verità|la verdad|la vereda|la verdura
+l'amico|el amigo|el amo|el ámbito
+il segretario|el secretario|el secreto|el segador
+la pazienza|la paciencia|la paz|el paseo`.split('\n').map(l=>l.split('|'));
+
+// ===== Música original generada en vivo (sin archivos ni derechos de autor) =====
+const PISTAS=[
+ {n:'Tramonto a Sorrento',d:'Mandolina y guitarra al atardecer',k:'rel',bpm:66,c:3,ac:['Am','Dm','G','C','F','Dm','E','Am'],mel:[[76,2],[74,1],[72,2],[74,1],[77,2],[76,1],[74,3],[74,2],[71,1],[79,2],[77,1],[76,3],[76,2],[72,1],[69,2],[72,1],[77,2],[74,1],[76,2],[74,1],[71,2],[68,1],[69,3],[69,3]],i:'man'},
+ {n:'Passeggiata a Napoli',d:'Vals suave de paseo',k:'rel',bpm:84,c:3,ac:['C','G','C','F','C','Dm','G','C'],mel:[[67,1],[72,1],[76,1],[79,2],[74,1],[76,2],[72,1],[77,2],[69,1],[76,1],[74,1],[72,1],[74,2],[77,1],[74,2],[71,1],[72,3]],i:'man'},
+ {n:'Caffè a Roma',d:'Acordeón lento de cafetería',k:'rel',bpm:76,c:3,ac:['Dm','Gm','A','Dm','B','F','A','Dm'],mel:[[74,2],[77,1],[79,2],[77,1],[76,3],[74,2],[69,1],[70,2],[74,1],[72,2],[69,1],[73,2],[76,1],[74,3]],i:'aco'},
+ {n:'Biblioteca di Firenze',d:'Piano suave y constante',k:'con',bpm:60,c:4,ac:['F','C','Dm','Am','B','F','Gm','C'],mel:null,i:'pia'},
+ {n:'Pioggia a Venezia',d:'Lluvia sobre los canales y notas sueltas',k:'con',bpm:50,c:4,ac:['Am','F','C','G'],mel:null,i:'pia',lluvia:1},
+ {n:'Mattina in Toscana',d:'Campo, cuerdas largas y calma',k:'con',bpm:54,c:4,ac:['G','D','Em','C'],mel:null,i:'cue'}];
+const AC={C:[48,52,55],Dm:[50,53,57],D:[50,54,57],E:[52,56,59],Em:[52,55,59],F:[53,57,60],G:[43,47,50],Gm:[43,46,50],A:[45,49,52],Am:[45,48,52],B:[46,50,53]};
+const Son=(()=>{let c=null,sal,mus,eco,t=0,reloj=0,comp=0,cola=[],ruido=null;const o={on:false,pista:0};const hz=m=>440*2**((m-69)/12);
+ function nota(m,en,du,v,tipo){const w=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value={man:2600,gui:1500,aco:1800,pia:1400,cue:900}[tipo];w.type={man:'triangle',gui:'triangle',aco:'sawtooth',pia:'sine',cue:'sawtooth'}[tipo];w.frequency.value=hz(m);w.connect(f);f.connect(g);g.connect(mus);if(tipo!=='gui')g.connect(eco);
+   const G=g.gain;G.setValueAtTime(.0001,en);
+   if(tipo==='man'&&du>.7){const p=.095;let k=0;for(let x=en;x<en+du-.05;x+=p,k++){const s=v*Math.min(1,.5+k*.09);G.setValueAtTime(s*.35,x);G.linearRampToValueAtTime(s,x+.012);G.exponentialRampToValueAtTime(s*.35,x+p-.004)}G.exponentialRampToValueAtTime(.0001,en+du+.15)}
+   else if(tipo==='aco'||tipo==='cue'){const at=tipo==='cue'?du*.35:.09;G.linearRampToValueAtTime(v*.55,en+at);G.setValueAtTime(v*.55,en+Math.max(at,du*.75));G.linearRampToValueAtTime(.0001,en+du+.2)}
+   else{G.linearRampToValueAtTime(v,en+.012);G.exponentialRampToValueAtTime(.0001,en+Math.max(du*1.7,.9))}
+   w.start(en);w.stop(en+Math.max(du*1.8,1)+.3);w.onended=()=>g.disconnect()}
+ function compas(P){const b=60/P.bpm,L=P.ac.length,a=AC[P.ac[comp%L]],v=comp/L|0;
+   if(P.mel){nota(a[0]-(a[0]>50?12:0),t,b,.2,'gui');for(let i=1;i<P.c;i++)for(const x of a)nota(x+12,t+b*i,b*.6,.055,'gui');
+     if(comp%L===0&&v%3!==2){let x=0;for(const[m,d]of P.mel){cola.push([t+x*b,m,d*b]);x+=d}}
+     while(cola.length&&cola[0][0]<t+b*P.c-.01){const[x,m,d]=cola.shift();nota(m,x,d*.95,P.i==='aco'?.13:.15,P.i)}}
+   else if(P.i==='cue'){for(const x of a)nota(x+12,t,b*P.c,.09,'cue');nota(a[(comp*2)%3]+24,t+b*(comp%2+1),b*2,.07,'pia')}
+   else{const s=P.lluvia?[0,2.5]:[0,.5,1,1.5,2,2.5,3,3.5];nota(a[0]-12,t,b*P.c,.18,'pia');s.forEach((x,i)=>nota(a[[0,1,2,1,2,1,0,1][(i+(P.lluvia?comp:0))%8]]+(P.lluvia?24:12),t+x*b,b*1.6,P.lluvia?.12:.085,'pia'))}
+   t+=b*P.c;comp++}
+ function ini(){const X=window.AudioContext||window.webkitAudioContext;if(!X)return false;c=new X();sal=c.createGain();const cp=c.createDynamicsCompressor();sal.connect(cp);cp.connect(c.destination);mus=c.createGain();mus.connect(sal);eco=c.createDelay(1);eco.delayTime.value=.31;const fb=c.createGain(),ev=c.createGain();fb.gain.value=.32;ev.gain.value=.28;eco.connect(fb);fb.connect(eco);eco.connect(ev);ev.connect(mus);return true}
+ function lluvia(si){if(ruido){ruido.stop();ruido=null}if(!si)return;const n=c.sampleRate*4,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=.96*l+.04*(Math.random()*2-1);d[i]=l*2.2+(Math.random()*2-1)*.05}ruido=c.createBufferSource();ruido.buffer=b;ruido.loop=true;const g=c.createGain();g.gain.value=.16;ruido.connect(g);g.connect(mus);ruido.start()}
+ const boton=()=>$('#bMus')?.setAttribute('aria-pressed',o.on);
+ o.vol=v=>{if(c)sal.gain.setTargetAtTime(v*1.6,c.currentTime,.05)};
+ o.toca=i=>{if(!c&&!ini())return aviso('Este navegador no puede tocar la música.');clearInterval(reloj);const viejo=mus;viejo.gain.setTargetAtTime(0,c.currentTime,.08);setTimeout(()=>viejo.disconnect(),700);const ev=c.createGain();mus=c.createGain();mus.connect(sal);eco=c.createDelay(1);eco.delayTime.value=.31;const fb=c.createGain();fb.gain.value=.32;ev.gain.value=.28;eco.connect(fb);fb.connect(eco);eco.connect(ev);ev.connect(mus);
+   c.resume();o.pista=i;o.on=true;comp=0;cola=[];t=c.currentTime+.15;o.vol(S?.mus.vol??.5);const P=PISTAS[i];lluvia(P.lluvia);if(S){S.mus.pista=i;guarda()}
+   const paso=()=>{if(t<c.currentTime)t=c.currentTime+.1;while(t<c.currentTime+3)compas(P)};paso();reloj=setInterval(paso,900);boton();aviso('♪ '+P.n)};
+ o.para=()=>{if(!c||!o.on)return;clearInterval(reloj);o.on=false;const g=mus;g.gain.setTargetAtTime(0,c.currentTime,.12);setTimeout(()=>{if(!o.on){lluvia(false);c.suspend()}},800);boton()};
+ return o})();
+
+// ===== Instalación en celular o computador =====
+let pideInst=null;
+const instalada=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const botInst=()=>instalada()?'':'<button type="button" class="btn v s" data-inst style="justify-self:start">Instalar en mi equipo</button>';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pideInst=e});
+addEventListener('appinstalled',()=>{pideInst=null;$$('[data-inst]').forEach(b=>b.remove());aviso('¡Pollito Capo quedó instalado!')});
+function ligaInst(r){$$('[data-inst]',r).forEach(b=>b.onclick=async()=>{
+  if(pideInst){const p=pideInst;pideInst=null;p.prompt();return}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),d=document.createElement('dialog');
+  d.innerHTML=`<div class="pila"><h2>Instalar Pollito Capo</h2>${window.claude?'<p class="caja am">Esta es una vista previa. La instalación funciona cuando la agenda esté en tu página de GitHub.</p>':''}${ios?'<ol><li>Abre esta página en <b>Safari</b>.</li><li>Toca el botón <b>Compartir</b>, el cuadrado con una flecha hacia arriba. Si no lo ves, toca antes los tres puntos.</li><li>Baja y elige <b>Agregar a Inicio</b>.</li><li>Toca <b>Agregar</b>.</li></ol><p>Crea tu usuario después de instalarla, desde el ícono nuevo: en iPhone, la app guarda sus datos aparte de Safari.</p>':'<ol><li>Abre esta página en <b>Chrome</b>.</li><li>Toca los <b>tres puntos</b> de arriba a la derecha.</li><li>Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li><li>Confirma con <b>Instalar</b>.</li></ol>'}<button class="btn">Entendido</button></div>`;
+  document.body.append(d);d.onclose=()=>d.remove();$('button',d).onclick=()=>d.close();d.showModal()})}
+
+// ===== Entrada: registro, ingreso y recuperación =====
+const app=$('#app');
+const FIRMA='<p class="firma">Creado por F. Piñeira Muñoz</p>';
+const marca=`<div class="marca">${pollito()}<div><h1>Pollito Capo</h1><p class="sua">La agenda-juego de un gran papá</p></div></div>`;
+function entrada(modo){
+  document.body.className='';Son.para();modo=modo||(Object.keys(cuentas()).length?'entrar':'crear');
+  const c=(id,t,x='')=>`<label class="camp">${t}<input id="${id}" ${x} required></label>`;
+  const F={
+   crear:`<h2>Crea tu usuario</h2>${c('fN','¿Cómo te llamas?','type="text" maxlength="30" autocomplete="given-name"')}${c('fU','Usuario','type="text" maxlength="30" autocomplete="username" autocapitalize="none"')}${c('fC','Clave (mínimo 4 caracteres)','type="password" minlength="4" autocomplete="new-password"')}${c('fC2','Repite la clave','type="password" autocomplete="new-password"')}
+     <label class="camp">Pregunta por si olvidas la clave<select id="fP"><option>¿Cómo se llamaba tu primera mascota?</option><option>¿En qué ciudad nació tu mamá?</option><option>¿Cuál es tu película favorita?</option></select></label>${c('fR','Tu respuesta','type="text" autocomplete="off"')}`,
+   entrar:`<h2>Ingresa a tu agenda</h2>${c('fU','Usuario','type="text" autocomplete="username" autocapitalize="none"')}${c('fC','Clave','type="password" autocomplete="current-password"')}<label class="fila"><input type="checkbox" id="fM"> Mantener mi sesión abierta en este equipo</label>`,
+   olvido:`<h2>Recupera tu clave</h2>${c('fU','Usuario','type="text" autocapitalize="none"')}<p id="preg" class="caja am" hidden></p><div id="olv" class="pila" hidden>${c('fR','Tu respuesta','type="text" autocomplete="off"')}${c('fC','Clave nueva (mínimo 4 caracteres)','type="password" minlength="4" autocomplete="new-password"')}</div>`}[modo];
+  const n=NUEVO();
+  app.innerHTML=`<div class="entrada"><div class="escena">${escena(n.av,n.perras,0,innerWidth>=900)}</div><form class="form pila" novalidate>${marca}${F}<p class="err" role="alert" hidden></p>
+   <button class="btn">${{crear:'Crear mi agenda',entrar:'Entrar',olvido:'Continuar'}[modo]}</button><div class="fila">${modo!=='entrar'?'<button type="button" class="btn b s" data-m="entrar">Ya tengo usuario</button>':'<button type="button" class="btn b s" data-m="crear">Crear usuario</button><button type="button" class="btn b s" data-m="olvido">Olvidé mi clave</button>'}</div>
+   <p class="sua peq">Tu usuario y tus datos se guardan solo en este equipo y navegador. No uses aquí la clave de tu correo ni la del banco.</p>${botInst()}${FIRMA}</form></div>`;
+  $$('[data-m]').forEach(b=>b.onclick=()=>entrada(b.dataset.m));ligaInst(app);
+  const err=t=>{const e=$('.err');e.textContent=t;e.hidden=false};
+  if(modo==='olvido')$('#olv').querySelectorAll('input').forEach(i=>i.disabled=true);
+  $('form').onsubmit=async ev=>{ev.preventDefault();const v=id=>$('#'+id)?.value??'',C=cuentas(),u=clave(v('fU')),bt=$('form .btn');
+    if(!u)return err('Escribe tu usuario.');bt.disabled=true;
+    try{
+      if(modo==='crear'){
+        if(!v('fN').trim())return err('Escribe tu nombre.');if(Object.hasOwn(C,u))return err('Ese usuario ya existe. Elige otro o ingresa.');if(v('fC').length<4)return err('La clave debe tener al menos 4 caracteres.');if(v('fC')!==v('fC2'))return err('Las dos claves no son iguales.');if(!v('fR').trim())return err('Escribe la respuesta secreta: te servirá si olvidas la clave.');
+        const sal=uid()+uid();C[u]={nombre:v('fN').trim(),sal,h:await huella(v('fC'),sal),p:v('fP'),r:await huella(clave(v('fR')),sal+'r')};
+        if(!pone(LS+'.cuentas',C))aviso('Este navegador no permite guardar. Evita el modo incógnito.');abre(u,false);guarda();return intro(0)}
+      if(!Object.hasOwn(C,u))return err('No encuentro ese usuario en este equipo.');const k=C[u];
+      if(modo==='entrar'){if(await huella(v('fC'),k.sal)!==k.h)return err('La clave no coincide. Revisa las mayúsculas e intenta otra vez.');abre(u,$('#fM').checked);return S.vioIntro?dentro('dia'):intro(0)}
+      if($('#olv').hidden){$('#preg').textContent=k.p;$('#preg').hidden=$('#olv').hidden=false;$$('#olv input').forEach(i=>i.disabled=false);$('#fU').readOnly=true;return}
+      if(v('fC').length<4)return err('La clave debe tener al menos 4 caracteres.');if(await huella(clave(v('fR')),k.sal+'r')!==k.r)return err('La respuesta no coincide.');
+      k.h=await huella(v('fC'),k.sal);pone(LS+'.cuentas',C);aviso('Clave cambiada. Ya puedes entrar.');entrada('entrar')
+    }catch(e){err(e.message==='sin-crypto'?'Abre la agenda desde una dirección https o desde el archivo descargado.':'No se pudo continuar. Intenta otra vez.')}finally{bt.disabled=false}};
+}
+
+// ===== Instrucciones =====
+const INTRO=[['Benvenuto!','Esta es tu agenda-juego. Aquí organizas tu día, te cuidas, aprendes italiano y encuentras ayuda para el trabajo.','dia'],
+ ['Mi día','Cada mañana te espera un mensaje nuevo, tus tareas, el próximo feriado y la palabra italiana del día.','dia'],
+ ['Calendario hasta 2035','Toca cualquier día para anotar una tarea o una nota. Los feriados de Chile aparecen en amarillo.','cal'],
+ ['Bienestar y calma','Cuéntale a la agenda cómo te sientes. Si el día viene pesado, entra a Calma y haz un ejercicio corto.','bien'],
+ ['Juegos','Desde aquí entras a Ciao, papà! y a Huellas Lectoras.','juegos'],
+ ['Leyes y guías','Consulta leyes chilenas en palabras simples, calcula plazos y sigue guías con dibujos para el correo y el computador.','leyes'],
+ ['Huellitas','Ganas huellitas al cumplir tareas, cuidarte y aprender. Con ellas subes de Huevito a Pollito Capo.','avatar'],
+ ['Para salir','El botón Salir está siempre arriba a la derecha. Tus datos quedan guardados para la próxima vez.','salir']];
+function intro(i){
+  document.body.className='';const p=INTRO[i],fin=()=>{S.vioIntro=true;guarda();dentro('dia')};
+  app.innerHTML=`<div class="entrada"><div class="escena">${escena(S.av,S.perras,0,innerWidth>=900)}</div><div class="form pila"><p class="sua">Instrucciones, ${i+1} de ${INTRO.length}</p><div class="barra"><i style="width:${(i+1)/INTRO.length*100}%"></i></div><div class="caja am pila"><div class="fila">${ic(p[2])}<h1 class="crece">${p[0]}</h1></div><p style="font-size:1.12rem">${p[1]}</p></div>
+  <div class="fila"><button class="btn crece" id="sg">${i<INTRO.length-1?'Siguiente':'Empezar'}</button>${i?'<button class="btn b" id="at">Atrás</button>':''}</div><button class="btn b s" id="sa">Saltar instrucciones</button></div></div>`;
+  $('#sg').onclick=()=>i<INTRO.length-1?intro(i+1):fin();if(i)$('#at').onclick=()=>intro(i-1);$('#sa').onclick=fin;$('#sg').focus();
+}
+
+// ===== Marco: cabecera, menú y botón Salir =====
+const NAV=[['dia','Mi día'],['cal','Calendario'],['bien','Bienestar'],['calma','Calma'],['juegos','Juegos'],['leyes','Leyes'],['guias','Guías'],['musica','Música'],['avatar','Avatar'],['ayuda','Instrucciones']];
+const ABAJO=['dia','cal','bien','juegos'],V={};let vista='dia',alSalir=null;
+function dentro(v){
+  RUTA=[];aqui=null;conHist=false;
+  document.body.className='dentro';
+  app.innerHTML=`<header id="cab"><button class="yo" id="yo" aria-label="Ir a mi avatar"></button><button class="bt" id="bMus" aria-pressed="false" aria-label="Música">${ic('musica')}<span class="txt">Música</span></button><button class="bt" id="bLet" aria-label="Cambiar tamaño de letra">A+</button><button class="bt" id="bSal">${ic('salir')}Salir</button></header><nav id="nav" aria-label="Secciones"></nav><main id="m" tabindex="-1"></main>`;
+  $('#yo').onclick=()=>ve('avatar');$('#bMus').onclick=()=>{Son.on?Son.para():Son.toca(S.mus.pista)};
+  $('#bLet').onclick=()=>{S.letra=(S.letra+1)%3;document.documentElement.dataset.letra=S.letra;guarda();aviso(['Letra normal','Letra grande','Letra muy grande'][S.letra])};
+  $('#bSal').onclick=salir;ve(v)}
+function cabecera(){$('#yo').innerHTML=retrato()+`<span><b>Pollito Capo</b><span class="peq">${esc(nombre())} · ${S.puntos} 🐾</span></span>`;$('#bMus').setAttribute('aria-pressed',Son.on)}
+// Botón Atrás: recuerda por dónde pasó y funciona también con el Atrás del celular.
+let RUTA=[],aqui=null,conHist=false;
+function anotaPaso(v,arg){if(aqui&&(aqui.v!==v||aqui.arg!==arg)){RUTA.push({...aqui,y:window.scrollY});if(!window.claude)try{history.pushState({pollito:1},'');conHist=true}catch(e){conHist=false}}aqui={v,arg}}
+function retrocede(){const r=RUTA.pop();if(!r)return;aqui={v:r.v,arg:r.arg};ve(r.v,r.arg);window.scrollTo(0,r.y)}
+const atras=()=>conHist?history.back():retrocede();
+const regresa=v=>{const u=RUTA.at(-1);u&&u.v===v&&u.arg===undefined?atras():ve(v)};
+addEventListener('popstate',()=>{if(!U||document.body.className!=='dentro')return;const d=$('dialog[open]');if(d){d.close();history.pushState({pollito:1},'');return}retrocede()});
+function ve(v,arg){
+  alSalir?.();alSalir=null;anotaPaso(v,arg);vista=v;cabecera();
+  $('#nav').innerHTML=NAV.map(n=>`<button data-v="${n[0]}" class="${ABAJO.includes(n[0])?'':'extra'}" ${n[0]===v?'aria-current="page"':''}>${ic(n[0])}${n[1]}</button>`).join('')+`<button data-v="mas" class="mas" ${ABAJO.includes(v)?'':'aria-current="page"'}>${ic('mas')}Más</button>`;
+  $$('#nav button').forEach(b=>b.onclick=()=>ve(b.dataset.v));
+  const m=$('#m');m.innerHTML='';(V[v]||V.dia)(m,arg);m.insertAdjacentHTML('beforeend',FIRMA);ligaInst(m);if(RUTA.length){m.insertAdjacentHTML('afterbegin','<button class="btn a s noimp" id="atr"><span aria-hidden="true">←</span> Atrás</button>');$('#atr').onclick=atras}window.scrollTo(0,0);m.focus({preventScroll:true})}
+function salir(){alSalir?.();alSalir=null;const n=nombre();guarda();Son.para();borra(LS+'.sesion');U=S=null;document.body.className='';$$('dialog').forEach(d=>d.remove());
+  app.innerHTML=`<div class="entrada"><div class="escena">${escena(NUEVO().av,NUEVO().perras,1,innerWidth>=900)}</div><div class="form pila">${marca}<h2>Arrivederci, ${esc(n)}!</h2><p>Tu agenda quedó guardada y cerrada. Que descanses.</p><button class="btn" id="vo">Volver a entrar</button>${FIRMA}</div></div>`;$('#vo').onclick=()=>entrada('entrar')}
+V.mas=m=>{m.innerHTML=`<div class="pila"><h1>Más secciones</h1><div class="tarj">${NAV.filter(n=>!ABAJO.includes(n[0])).map(n=>`<button data-v="${n[0]}">${ic(n[0])}<h2>${n[1]}</h2></button>`).join('')}</div></div>`;$$('.tarj button',m).forEach(b=>b.onclick=()=>ve(b.dataset.v))};
+V.ayuda=m=>{m.innerHTML=`<div class="pila"><h1>Instrucciones</h1><div class="tarj">${INTRO.map(p=>`<button data-v="${p[2]}">${ic(p[2])}<h2>${p[0]}</h2><p>${p[1]}</p></button>`).join('')}</div><button class="btn" id="re" style="justify-self:start">Ver el recorrido otra vez</button>${botInst()}</div>`;
+  $$('.tarj button',m).forEach(b=>b.onclick=()=>b.dataset.v==='salir'?$('#bSal').focus():ve(b.dataset.v));$('#re').onclick=()=>intro(0)};
+
+// ===== Tareas y notas =====
+const TIPOS={tarea:'Tarea',concejo:'Concejo Municipal',nota:'Nota',familia:'Familia',salud:'Salud'};
+const toca=(x,s)=>{if(s<x.f||(x.hasta&&s>x.hasta))return false;if(x.f===s)return true;if(!x.rep)return false;const a=deIso(x.f),b=deIso(s);
+  if(x.rep==='semana')return a.getDay()===b.getDay();if(x.rep==='anio')return a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+  const fin=new Date(b.getFullYear(),b.getMonth()+1,0).getDate();return b.getDate()===Math.min(a.getDate(),fin)};
+const delDia=s=>S.items.filter(x=>toca(x,s)&&!(x.no||[]).includes(s)).sort((a,b)=>(a.h||'99').localeCompare(b.h||'99'));
+const hecha=(x,s)=>(x.ok||[]).includes(s);
+const marcaItem=(x,s)=>{x.ok=x.ok||[];hecha(x,s)?x.ok=x.ok.filter(d=>d!==s):x.ok.push(s);guarda();if(hecha(x,s))premio('t'+x.id,5,'Tarea cumplida')};
+const filaItem=(x,s)=>`<li>${x.t==='nota'?'<span aria-hidden="true">📝</span>':`<input type="checkbox" data-ok="${x.id}" ${hecha(x,s)?'checked':''} aria-label="Marcar como hecha">`}<span class="crece ${hecha(x,s)?'hecho':''}"><b>${x.h?esc(x.h)+' · ':''}</b>${esc(x.x)}<br><span class="sua peq">${TIPOS[x.t]}${x.rep?' · se repite':''}</span></span><button class="x" data-del="${x.id}" aria-label="Borrar ${esc(x.x)}">✕</button></li>`;
+function ligaItems(r,s,re){$$('[data-ok]',r).forEach(c=>c.onchange=()=>{marcaItem(S.items.find(x=>x.id===c.dataset.ok),s);re()});
+  $$('[data-del]',r).forEach(b=>b.onclick=()=>{const x=S.items.find(x=>x.id===b.dataset.del);if(!b.dataset.seg){b.dataset.seg=1;b.textContent=x.rep?'¿Borrar este día?':'¿Borrar?';return}
+    if(x.rep){(x.no=x.no||[]).push(s)}else S.items=S.items.filter(y=>y!==x);guarda();re()});}
+function dialogoDia(s,cierra){
+  const d=document.createElement('dialog');document.body.append(d);let usado=0;
+  const pinta=()=>{const f=feriado(s),L=delDia(s);d.innerHTML=`<div class="pila"><div class="fila"><h2 class="crece">${fechaLarga(s)}</h2><button class="btn b s" id="dx">Cerrar</button></div>${f?`<p class="caja am"><b>Feriado: ${f.n}</b>${f.i?' (irrenunciable)':''}</p>`:''}
+    ${L.length?`<ul class="lista">${L.map(x=>filaItem(x,s)).join('')}</ul>`:'<p class="sua">No hay nada anotado para este día.</p>'}
+    <form class="caja az pila"><h3>Agregar</h3><label class="camp">¿Qué quieres anotar?<input type="text" id="dT" maxlength="200" required></label><div class="dos"><label class="camp">Tipo<select id="dK">${Object.entries(TIPOS).map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select></label><label class="camp">Hora (opcional)<input type="time" id="dH"></label></div><label class="camp">¿Se repite?<select id="dR"><option value="">Solo este día</option><option value="semana">Todas las semanas</option><option value="mes">Todos los meses</option><option value="anio">Todos los años</option></select></label><button class="btn">Guardar</button></form>
+    ${L.some(x=>x.rep)?`<button class="btn b s" id="dF">Terminar las repeticiones desde este día</button>`:''}</div>`;
+    ligaItems(d,s,pinta);$('#dx',d).onclick=()=>d.close();
+    if($('#dF',d))$('#dF',d).onclick=()=>{S.items.forEach(x=>{if(x.rep&&toca(x,s)){if(x.f===s)x.rep='';else x.hasta=iso(mas(deIso(s),-1))}});guarda();pinta()};
+    $('form',d).onsubmit=e=>{e.preventDefault();const t=$('#dT',d).value.trim();if(!t)return;S.items.push({id:uid(),f:s,x:t,t:$('#dK',d).value,h:$('#dH',d).value,rep:$('#dR',d).value});guarda();premio('anota',3,'Anotado');pinta();$('#dT',d).focus()}};
+  d.onclose=()=>{d.remove();cierra()};pinta();d.showModal()}
+
+// ===== Mi día =====
+V.dia=m=>{
+  const s=hoy(),[a,b]=mensaje(s),L=delDia(s),f=feriado(s),B=S.bien[s]||{},hr=new Date().getHours(),sal=hr<12?'Buongiorno':hr<20?'Buon pomeriggio':'Buona sera';
+  let pf=null;for(let i=1;i<200;i++){const k=iso(mas(new Date(),i));if(feriado(k)){pf=[k,feriado(k),i];break}}
+  const vis=S.perras.filter(p=>p.ve),sal2=vis[diaN(s)%(vis.length||1)];
+  const n=nivel(),sig=NIVELES[n+1],pw=PAL[diaN(s)%PAL.length],q=(S.quiz||{}).f===s?S.quiz:null,ops=[1,2,3].sort((x,y)=>((x*7+diaN(s))%3)-((y*7+diaN(s))%3));
+  const si=(k,t)=>`<li><span aria-hidden="true">${B[k]===1?'✅':B[k]===0?'▫️':'❔'}</span><span>${t}: <b>${B[k]===1?'sí':B[k]===0?'no':'sin anotar'}</b></span></li>`,T=L.filter(x=>x.t!=='nota'),H=T.filter(x=>hecha(x,s)).length;
+  m.innerHTML=`<div class="pila"><div><h1>${sal}, ${esc(nombre())}!</h1><p class="sua">${fechaLarga(s)}${f?` · Feriado: ${f.n}`:''}</p></div>
+  <section class="hero"><div class="escena">${escena(S.av,S.perras,hr>=20||hr<7)}</div><div class="msj"><h2>Tu mensaje de hoy</h2><blockquote>${a} <br>${b}</blockquote>${sal2?`<div class="fila" style="flex-wrap:nowrap">${caraPerra(sal2)}<p>Hoy te saluda <b>${PERRAS[sal2.id].n}</b>.</p></div>`:''}</div></section>
+  <div class="dos"><section class="caja pila"><div class="fila"><h2 class="crece">Resumen de hoy</h2><span>${H} de ${T.length} tareas</span></div>${L.length?`<ul class="lista">${L.map(x=>filaItem(x,s)).join('')}</ul>`:'<p>No tienes nada anotado para hoy. Día libre para lo que quieras.</p>'}<form class="fila" id="rap"><input type="text" class="crece" id="rT" maxlength="200" placeholder="Agregar una tarea para hoy" aria-label="Agregar una tarea para hoy" style="width:auto;flex:1 1 160px"><button class="btn s">Agregar</button></form></section>
+  <section class="caja ve pila"><h2>Cómo voy</h2>${B.animo?`<div class="fila"><span style="width:44px">${carita(B.animo)}</span><b>${ANIMO[B.animo-1]}</b></div>`:'<p>Todavía no registras cómo te sientes hoy.</p>'}<ul class="lista">${si('deporte','Deporte')}${si('almuerzo','Almuerzo')}${B.sueno!=null?`<li><span aria-hidden="true">🌙</span><span>Dormí <b>${B.sueno} horas</b></span></li>`:si('_','Sueño')}</ul><button class="btn b s" id="aB">${B.animo?'Actualizar':'Registrar'} mi bienestar</button></section>
+  <section class="caja am pila"><h2>Palabra italiana del día</h2><p style="font:400 1.8rem 'Lilita One',sans-serif">${pw[0]}</p>${q?`<p><b>${q.ok?'¡Bravo!':'Casi.'}</b> Significa «${pw[1]}».</p>`:`<p>¿Qué significa?</p><div class="fila">${ops.map(o=>`<button class="chip" data-q="${o}">${pw[o]}</button>`).join('')}</div>`}</section>
+  <section class="caja az pila"><h2>Próximo feriado</h2>${pf?`<p><b>${pf[1].n}</b><br>${fechaLarga(pf[0])}. ${pf[2]===1?'Es mañana.':`Faltan ${pf[2]} días.`}</p>`:'<p>Ya no quedan feriados en este calendario.</p>'}<h2>${NIVELES[n][1]}</h2><div class="barra"><i style="width:${sig?Math.round((S.puntos-NIVELES[n][0])/(sig[0]-NIVELES[n][0])*100):100}%"></i></div><p class="peq">${sig?`Te faltan ${sig[0]-S.puntos} huellitas para ser ${sig[1]}.`:'Llegaste al nivel máximo.'}</p></section></div>
+  <section class="caja pila"><label class="camp">Lo mejor de mi día<textarea id="mej" maxlength="600" placeholder="Una conversación, un almuerzo rico, un paseo con las perritas...">${esc(B.mejor||'')}</textarea></label><button class="btn s" id="gM" style="justify-self:start">Guardar</button></section></div>`;
+  const re=()=>ve('dia');ligaItems(m,s,re);$('#aB').onclick=()=>ve('bien');
+  $('#rap').onsubmit=e=>{e.preventDefault();const t=$('#rT').value.trim();if(!t)return;S.items.push({id:uid(),f:s,x:t,t:'tarea',h:'',rep:''});guarda();re()};
+  $$('[data-q]').forEach(b=>b.onclick=()=>{const ok=b.dataset.q==='1';S.quiz={f:s,ok};guarda();if(ok)premio('pal',5,'Bravo!');re()});
+  $('#gM').onclick=()=>{(S.bien[s]=S.bien[s]||{}).mejor=$('#mej').value.trim();guarda();aviso('Guardado');if($('#mej').value.trim())premio('mejor',5)}};
+const ANIMO=['Muy mal','Bajoneado','Más o menos','Bien','Excelente'];
+const carita=n=>`<svg viewBox="0 0 60 60" aria-hidden="true"><g ${STR}><circle cx="30" cy="30" r="26" fill="${['#a9d3f0','#cfe5f7','#fdf0bf','#d3eccf','#f8df76'][n-1]}"/><circle cx="21" cy="25" r="2" fill="${LN}"/><circle cx="39" cy="25" r="2" fill="${LN}"/><path d="${['M19 43C24 34 36 34 41 43','M21 41C26 36 34 36 39 41','M21 39H39','M20 36C25 43 35 43 40 36','M18 34C20 50 40 50 42 34Z'][n-1]}" fill="${n===5?'#fff':'none'}"/></g></svg>`;
+
+// ===== Calendario =====
+let CA=null;
+V.cal=(m,arg)=>{
+  const h=new Date();if(arg)CA=arg;if(!CA)CA={y:Math.min(A1,Math.max(A0,h.getFullYear())),m:h.getMonth(),modo:'mes'};const{y,m:me,modo}=CA,F=feriados(y),n0=(new Date(y,me,1).getDay()+6)%7,nd=(a,b)=>new Date(a,b+1,0).getDate(),D=['Lu','Ma','Mi','Ju','Vi','Sá','Do'];
+  const mes=()=>`<div class="sem">${D.map(d=>`<b>${d}</b>`).join('')}${'<span></span>'.repeat(n0)}${Array.from({length:nd(y,me)},(_,i)=>{const s=iso(new Date(y,me,i+1)),f=F[s],L=delDia(s),w=(n0+i)%7;return`<button class="dia ${f?'fer':''} ${w>4?'fin':''} ${s===hoy()?'hoy':''}" data-d="${s}" aria-label="${fechaLarga(s)}${f?', feriado, '+f.n:''}${L.length?', '+L.length+' anotaciones':''}"><span>${i+1}</span>${f?`<small>${f.n}</small>`:''}${L.slice(0,2).map(x=>`<small class="n">${esc(x.x)}</small>`).join('')}${L.length>2?`<small>y ${L.length-2} más</small>`:''}${L.length?'<i class="pt"></i>':''}</button>`}).join('')}</div>`;
+  const anio=()=>`<div class="anio">${MESES.map((t,k)=>{const o=(new Date(y,k,1).getDay()+6)%7;return`<div class="mini"><h3><button data-mes="${k}">${May(t)}</button></h3><div class="g">${D.map(d=>`<b>${d[0]}</b>`).join('')}${'<span></span>'.repeat(o)}${Array.from({length:nd(y,k)},(_,i)=>{const s=iso(new Date(y,k,i+1));return`<button data-d="${s}" class="${F[s]?'fer':''} ${delDia(s).length?'con':''} ${s===hoy()?'hoy':''}" aria-label="${fechaLarga(s)}">${i+1}</button>`}).join('')}</div></div>`}).join('')}</div>`;
+  const lf=Object.entries(F).filter(([s])=>modo==='anio'||+s.slice(5,7)===me+1).sort();
+  m.innerHTML=`<div class="pila"><h1>Calendario</h1><div class="fila"><button class="btn b s" id="an" aria-label="Anterior" ${y===A0&&(modo==='anio'||!me)?'disabled':''}>◀</button>${modo==='mes'?`<select id="sM" aria-label="Mes" style="width:auto">${MESES.map((t,k)=>`<option value="${k}" ${k===me?'selected':''}>${May(t)}</option>`).join('')}</select>`:''}<select id="sY" aria-label="Año" style="width:auto">${Array.from({length:A1-A0+1},(_,k)=>`<option ${A0+k===y?'selected':''}>${A0+k}</option>`).join('')}</select><button class="btn b s" id="si" aria-label="Siguiente" ${y===A1&&(modo==='anio'||me===11)?'disabled':''}>▶</button><button class="btn a s" id="ho">Hoy</button><button class="btn v s" id="mo">${modo==='mes'?'Ver el año':'Ver el mes'}</button></div>
+  <p class="sua">Toca un día para agregar o ver tareas y notas.</p>${modo==='mes'?mes():anio()}
+  <section class="caja am pila"><h2>Feriados de ${modo==='mes'?MESES[me]+' de ':''}${y}</h2>${lf.length?`<ul>${lf.map(([s,f])=>`<li><b>${DIAS[deIso(s).getDay()]} ${+s.slice(8)} de ${MESES[+s.slice(5,7)-1]}</b>: ${f.n}${f.i?' (irrenunciable)':''}</li>`).join('')}</ul>`:'<p>Este mes no tiene feriados.</p>'}<p class="peq">Feriados nacionales según las leyes vigentes en diciembre de 2026. No incluye feriados regionales, elecciones ni leyes futuras.</p></section></div>`;
+  const go=(a,b,mo=modo)=>{const d=new Date(a,b,1);if(d.getFullYear()<A0||d.getFullYear()>A1)return;CA={y:d.getFullYear(),m:d.getMonth(),modo:mo};ve('cal')};
+  $('#an').onclick=()=>modo==='mes'?go(y,me-1):go(y-1,me);$('#si').onclick=()=>modo==='mes'?go(y,me+1):go(y+1,me);$('#sY').onchange=e=>go(+e.target.value,me);if($('#sM'))$('#sM').onchange=e=>go(y,+e.target.value);
+  $('#ho').onclick=()=>go(h.getFullYear(),h.getMonth(),'mes');$('#mo').onclick=()=>go(y,me,modo==='mes'?'anio':'mes');$$('[data-mes]').forEach(b=>b.onclick=()=>go(y,+b.dataset.mes,'mes'));
+  $$('[data-d]').forEach(b=>b.onclick=()=>dialogoDia(b.dataset.d,()=>{const p=window.scrollY;ve('cal');window.scrollTo(0,p);$(`[data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})}))};
+
+// ===== Juegos =====
+V.juegos=m=>{const J=[['Ciao, papà!','Aprende italiano desde cero: lecciones, lecturas y sopas de letras.','https://franciscaandreapm-creator.github.io/Ciao-pap-/',`<svg viewBox="0 0 220 120"><path d="M0 0h74v120H0z" fill="#a8d8a0"/><path d="M74 0h72v120H74z" fill="#fff"/><path d="M146 0h74v120h-74z" fill="#f4b5a4"/><text x="110" y="76" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="46" fill="${LN}">Ciao!</text></svg>`],
+  ['Huellas Lectoras','Lee, busca pistas y responde como un detective de la lectura.','https://franciscaandreapm-creator.github.io/huellas-lectoras/',`<svg viewBox="0 0 220 120"><path d="M0 0h220v120H0z" fill="#cfe5f7"/><g ${STR}><path d="M110 34C90 20 60 20 40 28v66c20-8 50-8 70 6 20-14 50-14 70-6V28c-20-8-50-8-70 6zM110 34v66" fill="#fff"/></g>${[[68,60],[150,60]].map(p=>`<g transform="translate(${p})" fill="${LN}"><ellipse cy="8" rx="11" ry="9"/><circle cx="-13" cy="-4" r="4.500"/><circle cx="-5" cy="-11" r="4.500"/><circle cx="5" cy="-11" r="4.500"/><circle cx="13" cy="-4" r="4.500"/></g>`).join('')}</svg>`]];
+  m.innerHTML=`<div class="pila"><h1>Juegos</h1><p>Se abren en otra pestaña. Tu agenda te espera aquí.</p><div class="dos">${J.map((j,i)=>`<section class="caja ${i?'ve':'am'} pila"><div style="border:2.5px solid var(--ln);border-radius:14px;overflow:hidden">${j[3]}</div><h2>${i+1}. ${j[0]}</h2><p>${j[1]}</p><a class="btn" data-j="${i}" href="${j[2]}" target="_blank" rel="noopener">Jugar</a></section>`).join('')}</div></div>`;
+  $$('[data-j]').forEach(a=>a.onclick=()=>{premio('juego'+a.dataset.j,10,'¡A jugar!');cabecera()})};
+
+// ===== Avatar y ajustes =====
+const OP={peinado:[['corto','Con entradas'],['lleno','Corto parejo'],['lado','Al lado'],['copete','Copete'],['rulos','Rulos'],['melena','Melena'],['lados','Solo a los lados'],['rapado','Rapado']],barba:[['','Sin barba'],['sombra','Tres días'],['bigote','Bigote'],['candado','Candado'],['barba','Barba corta'],['larga','Barba larga']],tenida:[['veston','Vestón'],['poleron','Polerón'],['florida','Camisa floreada'],['rayada','Polera a rayas'],['huaso','Traje de cueca'],['heroe','Superhéroe']]};
+const ACC=[['lentes','Lentes'],['sol','Lentes de sol'],['humita','Humita'],['corbata','Corbata'],['bufanda','Bufanda'],['helado','Gelato'],['gondolero','Sombrero de gondolero'],['boina','Boina'],['chupalla','Chupalla']];
+const COL={piel:['#fbe0d0','#f6cfb6','#e4b08c','#c48a63','#8d5a3f'],pelo:['#c8562c','#d9a45b','#6b4630','#2f2a2e','#a9adb5','#f1efe9'],ojos:['#5b3a26','#3f7a5a','#3f78a8','#6d7078'],c1:['#7fa3cf','#a9d3f0','#8fcfc4','#a8d8a0','#f6dc6b','#e8875c','#4a5a78']};
+V.avatar=m=>{
+  const chips=(k,L,on)=>`<div class="fila" style="gap:8px">${L.map(o=>`<button class="chip" data-k="${k}" data-x="${o[0]}" aria-pressed="${on(o[0])}">${o[1]}</button>`).join('')}</div>`,cols=(k,L,v)=>`<div class="muestras">${L.map((c,i)=>`<button data-k="${k}" data-x="${c}" style="background:${c}" aria-label="Color ${i+1}" aria-pressed="${c===v}"></button>`).join('')}</div>`,A=S.av;
+  const pe=(p,i)=>`<section class="caja ${['az','ve','am'][i%3]} pila"><div class="fila" style="flex-wrap:nowrap">${caraPerra(p,92)}<h2>${PERRAS[p.id].n}</h2></div><label class="fila"><input type="checkbox" data-pv="${p.id}" ${p.ve?'checked':''}> Aparece conmigo</label><b>Accesorio extra</b>${chips('pa_'+p.id,[['','Ninguno'],['humita','Humita'],['panuelo','Pañuelo'],...(p.id==='ona'?[]:[['flor','Flor']])],x=>p.acc===x)}</section>`;
+  m.innerHTML=`<div class="pila"><h1>Mi avatar y las perritas</h1><div class="hero" style="display:block;max-width:625px"><div class="escena" style="border:0;height:auto;aspect-ratio:4/3;max-height:none;max-width:620px;margin:auto">${escena(A,S.perras)}</div></div><p class="sua">Contigo: ${S.perras.filter(p=>p.ve).map(p=>PERRAS[p.id].n).join(', ')||'elige a tus acompañantes más abajo'}.</p>
+  <section class="caja pila"><h2>Yo</h2><b>Peinado</b>${chips('peinado',OP.peinado,x=>A.peinado===x)}<b>Color de pelo</b>${cols('pelo',COL.pelo,A.pelo)}<b>Barba</b>${chips('barba',OP.barba,x=>A.barba===x)}<b>Piel</b>${cols('piel',COL.piel,A.piel)}<b>Ojos</b>${cols('ojos',COL.ojos,A.ojos)}<b>Ropa</b>${chips('tenida',OP.tenida,x=>A.tenida===x)}<b>Color de la ropa</b>${cols('c1',COL.c1,A.c1)}<b>Accesorios</b>${chips('acc',ACC,x=>A.acc.includes(x))}</section><h2>Mis perritas</h2><div class="dos">${S.perras.map(pe).join('')}</div>
+  ${instalada()?'':`<section class="caja az pila"><h2>Llévala en tu celular</h2><p>Instálala para abrirla con su propio ícono, incluso sin internet.</p>${botInst()}</section>`}<section class="caja pila"><h2>Respaldo de mis datos</h2><p>Tus notas viven solo en este equipo. Guarda una copia de vez en cuando o para pasarte a otro equipo. El archivo no lleva clave: guárdalo en un lugar privado.</p><div class="fila"><button class="btn v s" id="ex">Descargar respaldo</button><label class="btn b s">Cargar respaldo<input type="file" id="im" accept=".json" style="position:absolute;opacity:0;width:1px;height:1px"></label></div><div id="con"></div></section></div>`;
+  const re=()=>{guarda();const p=window.scrollY;ve('avatar');window.scrollTo(0,p)};
+  $$('[data-k]',m).forEach(b=>b.onclick=()=>{const k=b.dataset.k,x=b.dataset.x,p=k.startsWith('pa_')&&S.perras.find(q=>q.id===k.slice(3));if(p)p.acc=x;else if(k==='acc'){const g=[['lentes','sol'],['humita','corbata','bufanda'],['gondolero','boina','chupalla'],['helado']].find(g=>g.includes(x));A.acc=A.acc.includes(x)?A.acc.filter(y=>y!==x):[...A.acc.filter(y=>!g.includes(y)),x]}else A[k]=x;re();$(`[data-k="${k}"][data-x="${x}"]`)?.focus({preventScroll:true})});
+  $$('[data-pv]',m).forEach(c=>c.onchange=()=>{S.perras.find(q=>q.id===c.dataset.pv).ve=c.checked;re();$(`[data-pv="${c.dataset.pv}"]`)?.focus({preventScroll:true})});
+  $('#ex').onclick=()=>{if(enVista())return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'pollitoCapo',datos:S})],{type:'application/json'}));a.download=`respaldo-pollito-capo-${hoy()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
+  $('#im').onchange=async e=>{const fi=e.target.files[0];if(!fi)return;try{const j=JSON.parse(await fi.text());if(j.app!=='pollitoCapo'||!Array.isArray(j.datos?.items))throw 0;$('#con').innerHTML='<p class="err">Esto reemplaza todo lo que hay ahora en tu agenda.</p><button class="btn s" id="cs">Sí, cargar el respaldo</button>';$('#cs').onclick=()=>{const seg=x=>/^#[0-9a-f]{6}$/i.test(x),n=NUEVO(),d=j.datos;const lim=limpia(d,n,seg);pone(LS+'.datos.'+U,lim);const u=U,rec=!!lee(LS+'.sesion');abre(u,rec);dentro('dia');aviso('Respaldo cargado')}}catch(x){aviso('Ese archivo no es un respaldo de Pollito Capo.')}}};
+// Un respaldo es un archivo externo: solo se aceptan valores con la forma esperada.
+function limpia(d,n,col){const t=(x,k=200)=>String(x??'').slice(0,k),fe=x=>/^\d{4}-\d\d-\d\d$/.test(x),fs=x=>Array.isArray(x)?x.filter(fe):[],en=(x,L,z)=>L.some(o=>o[0]===x)?x:z,A=d.av||{};
+  const av={...n.av};for(const k of['piel','pelo','ojos','c1'])if(col(A[k]))av[k]=A[k];for(const k of['peinado','barba','tenida'])av[k]=en(A[k],OP[k],av[k]);if(Array.isArray(A.acc))av.acc=A.acc.filter(x=>en(x,ACC,0));
+  const bien={};for(const k in d.bien||{})if(fe(k)){const b=d.bien[k]||{},o={};for(const c of['animo','deporte','almuerzo','sueno','agua'])if(Number.isFinite(b[c]))o[c]=b[c];if(!(o.animo>=1&&o.animo<=5))delete o.animo;for(const c of['mejor','nota','que'])if(b[c])o[c]=t(b[c],600);bien[k]=o}
+  return{...n,av,bien,perras:n.perras.map(p=>{const q=(Array.isArray(d.perras)?d.perras:[]).find(x=>x&&x.id===p.id)||p;return{id:p.id,ve:!!q.ve,acc:['','humita','panuelo','flor'].includes(q.acc)?q.acc:''}}),
+   items:d.items.filter(x=>x&&fe(x.f)).map(x=>({id:uid(),f:x.f,x:t(x.x),t:TIPOS[x.t]?x.t:'tarea',h:/^\d\d:\d\d$/.test(x.h)?x.h:'',rep:['semana','mes','anio'].includes(x.rep)?x.rep:'',ok:fs(x.ok),no:fs(x.no),...(fe(x.hasta)?{hasta:x.hasta}:{})})),puntos:Math.max(0,Math.floor(+d.puntos||0)),letra:[0,1,2].includes(d.letra)?d.letra:0,vioIntro:true}}
+
+const enVista=()=>{if(!window.claude)return false;aviso('Esto funciona en la versión final, no en esta vista previa.');return true};
+const AYUDA=`<section class="caja az pila"><h2>Si hoy es demasiado</h2><p>Pedir ayuda también es de valientes. Puedes llamar a cualquier hora:</p><ul><li><b>Salud Responde: <a href="tel:6003607777">600 360 7777</a></b>, orientación en salud, todos los días.</li><li><b>Línea *4141</b>, gratis desde el celular, si sientes que no quieres seguir o piensas en hacerte daño.</li><li><b>SAMU: <a href="tel:131">131</a></b>, si hay una emergencia.</li></ul><p>Y habla con tu familia. Siempre queremos saber de ti.</p></section>`;
+
+// ===== Bienestar =====
+V.bien=(m,arg)=>{
+  const s=arg||hoy(),B=S.bien[s]||{},b2=(k,v,t)=>`<button class="chip" data-b="${k}" data-x="${v}" aria-pressed="${B[k]===v}">${t}</button>`,sn=(k,t)=>`<div class="fila"><b class="crece">${t}</b>${b2(k,1,'Sí')}${b2(k,0,'No')}</div>`;
+  const D=Array.from({length:7},(_,i)=>iso(mas(new Date(),i-6))),r=(k)=>D.map(d=>{const x=(S.bien[d]||{})[k];return`<td>${x===1?'✅':x===0?'No':'·'}</td>`}).join('');
+  m.innerHTML=`<div class="pila"><div><h1>¿Cómo estás${s===hoy()?' hoy':''}?</h1><p class="sua">${fechaLarga(s)}. No hay respuestas malas.</p></div>
+  <section class="caja am pila"><h2>Me siento</h2><div class="caras">${ANIMO.map((t,i)=>`<button data-b="animo" data-x="${i+1}" aria-pressed="${B.animo===i+1}">${carita(i+1)}${t}</button>`).join('')}</div>${B.animo&&B.animo<3?`<p>Gracias por contarlo. Un ejercicio corto puede ayudar un poco.</p><button class="btn a s" id="aC" style="justify-self:start">Ir a Calma</button>`:B.animo?'<p>Anotado. Gracias por darte este minuto.</p>':''}</section>${B.animo===1?AYUDA:''}
+  <div class="dos"><section class="caja ve pila"><h2>Me cuidé</h2>${sn('deporte','¿Hice deporte?')}${B.deporte===1?`<label class="camp">¿Qué hice?<input type="text" id="bQ" maxlength="80" value="${esc(B.que||'')}" placeholder="Caminata, bicicleta, fútbol..."></label>`:''}${sn('almuerzo','¿Almorcé?')}${B.almuerzo===0?'<p>Todavía se puede: come algo rico, aunque sea tarde.</p>':''}
+   <label class="camp">¿Cuántas horas dormí?<select id="bS"><option value="">Elegir</option>${Array.from({length:23},(_,i)=>i/2+1).map(h=>`<option value="${h}" ${B.sueno===h?'selected':''}>${String(h).replace('.',',')} ${h===1?'hora':'horas'}</option>`).join('')}</select></label>
+   <div class="fila"><b class="crece">Vasos de agua: ${B.agua||0}</b><button class="btn b s" id="ag0" aria-label="Quitar un vaso">−</button><button class="btn a s" id="ag1" aria-label="Agregar un vaso">+</button></div></section>
+  <section class="caja pila"><h2>Un desahogo</h2><label class="camp">Lo que quieras escribir. Es solo para ti.<textarea id="bN" rows="7" maxlength="600">${esc(B.nota||'')}</textarea></label><button class="btn s" id="gN" style="justify-self:start">Guardar</button></section></div>
+  <section class="caja pila"><h2>Mis últimos 7 días</h2><div class="tabla"><table><thead><tr><th></th>${D.map(d=>`<th>${DIAS[deIso(d).getDay()].slice(0,2)} ${+d.slice(8)}</th>`).join('')}</tr></thead><tbody><tr><th>Ánimo</th>${D.map(d=>{const a=(S.bien[d]||{}).animo;return`<td>${a?carita(a):'·'}</td>`}).join('')}</tr><tr><th>Deporte</th>${r('deporte')}</tr><tr><th>Almuerzo</th>${r('almuerzo')}</tr><tr><th>Sueño</th>${D.map(d=>{const h=(S.bien[d]||{}).sueno;return`<td>${h!=null?String(h).replace('.',',')+' h':'·'}</td>`}).join('')}</tr></tbody></table></div></section></div>`;
+  const on=(k,v)=>{const b=S.bien[s]=S.bien[s]||{};b[k]=v;if($('#bN'))b.nota=$('#bN').value.trim();if($('#bQ'))b.que=$('#bQ').value.trim();guarda();premio('bien',10,'Por cuidarte');const p=window.scrollY;ve('bien',s);window.scrollTo(0,p)};
+  $$('[data-b]').forEach(b=>b.onclick=()=>{on(b.dataset.b,+b.dataset.x);$(`[data-b="${b.dataset.b}"][data-x="${b.dataset.x}"]`)?.focus({preventScroll:true})});
+  $('#bS').onchange=e=>e.target.value&&on('sueno',+e.target.value);$('#ag1').onclick=()=>on('agua',Math.min(20,(B.agua||0)+1));$('#ag0').onclick=()=>on('agua',Math.max(0,(B.agua||0)-1));if($('#bQ'))$('#bQ').onchange=e=>{S.bien[s].que=e.target.value.trim();guarda()};
+  $('#gN').onclick=()=>{on('nota',$('#bN').value.trim());aviso('Guardado')};if($('#aC'))$('#aC').onclick=()=>ve('calma')};
+
+// ===== Calma: ejercicios para la ansiedad =====
+const EJ=[
+ {id:'r46',t:'Respiración 4 y 6',d:'Botar el aire más lento de lo que entra ayuda al cuerpo a bajar las revoluciones. 2 minutos.',r:[['Inhala por la nariz',4,1],['Exhala lento por la boca',6,.62]],n:12},
+ {id:'caja',t:'Respiración cuadrada',d:'Cuatro tiempos iguales para recuperar el foco antes de hablar en público. 2 minutos.',r:[['Inhala',4,1],['Sostén',4,1],['Exhala',4,.62],['Espera',4,.62]],n:8},
+ {id:'sent',t:'5, 4, 3, 2, 1 sentidos',d:'Para volver al presente cuando la cabeza va muy rápido. 3 minutos.',p:['Mira a tu alrededor y nombra **5 cosas que ves**.','Toca y nombra **4 cosas que sientes**: la silla, la tela, el piso, tus manos.','Escucha **3 sonidos**, cerca o lejos.','Encuentra **2 olores**. Puede ser el café o tu ropa.','Nota **1 sabor** en tu boca, o toma un sorbo de agua.','Mira otra vez el lugar donde estás. Estás aquí, y este momento se puede manejar.']},
+ {id:'musc',t:'Soltar el cuerpo',d:'Aprieta y suelta cada zona. Sin dolor: si algo molesta, sáltalo. 4 minutos.',p:['**Manos:** aprieta los puños 5 segundos. Suelta y nota la diferencia.','**Hombros:** súbelos hacia las orejas 5 segundos. Déjalos caer.','**Cara:** arruga la frente y cierra fuerte los ojos 5 segundos. Suelta.','**Mandíbula:** separa los dientes y deja la lengua floja.','**Guata:** apriétala 5 segundos. Suelta y respira hondo.','**Piernas:** estíralas con la punta de los pies hacia ti 5 segundos. Suelta.','Quédate un momento sintiendo el cuerpo más pesado y tranquilo.']},
+ {id:'conc',t:'Pausa antes del Concejo',d:'Un minuto de preparación antes de una sesión o reunión difícil.',p:['Apoya los dos pies en el piso y endereza la espalda.','Inhala en 4 y exhala en 6. Hazlo tres veces.','Elige **una sola prioridad** para esta reunión.','Dite a ti mismo: «Conozco mi trabajo. Puedo pedir un momento para revisar».','Toma un sorbo de agua, baja los hombros y entra con calma.']},
+ {id:'paseo',t:'Paseo con las perritas',d:'Caminar 10 minutos mirando el mundo como lo miran ellas.',p:['Deja el teléfono en silencio y sal con las perritas, o sin ellas si no se puede.','Los primeros minutos, siente cómo pisa cada pie.','Fíjate en lo que ellas huelen y miran. ¿Qué habías pasado por alto?','Busca algo verde, algo azul y algo amarillo.','Al volver, dales agua y toma agua tú también.']},
+ {id:'duda',t:'Soltar una preocupación',d:'Escríbela, separa lo que depende de ti y elige un paso pequeño.',w:1}];
+const neg=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+V.calma=(m,id)=>{
+  const e=EJ.find(x=>x.id===id);
+  if(!e){m.innerHTML=`<div class="pila"><h1>Un ratito de calma</h1><p>Elige un ejercicio. Puedes parar cuando quieras.</p><div class="tarj">${EJ.map(x=>`<button data-e="${x.id}"><h2>${x.t}</h2><p>${x.d}</p></button>`).join('')}</div>${AYUDA}<p class="sua peq">Estos ejercicios acompañan, pero no reemplazan a un profesional de la salud. Si la ansiedad es frecuente o te complica el día, conversa con tu médico. Ante dolor en el pecho o dificultad para respirar, llama al 131.</p></div>`;$$('[data-e]').forEach(b=>b.onclick=()=>ve('calma',b.dataset.e));return}
+  m.innerHTML=`<div class="pila"><button class="btn b s" id="vu" style="justify-self:start">Volver a los ejercicios</button><h1>${e.t}</h1><p>${e.d}</p><div id="z" class="caja az pila"></div></div>`;$('#vu').onclick=()=>regresa('calma');const z=$('#z');
+  const fin=()=>{z.innerHTML=`<div class="pila" style="justify-items:center;text-align:center"><div style="width:120px">${pollito()}</div><h2>Bravo. Te diste un momento.</h2><p>¿Cómo quedaste? Si quieres, repítelo o sigue con tu día.</p><div class="fila"><button class="btn" id="ot">Repetir</button><button class="btn b" id="di">Ir a Mi día</button></div></div>`;$('#ot').onclick=()=>ve('calma',e.id);$('#di').onclick=()=>ve('dia');premio('calma'+e.id,10,'Por tu calma');cabecera()};
+  if(e.r){let t=0,k=0,iv=0;const cic=e.r.length;
+    z.innerHTML=`<div class="globo" id="gl"><b id="gt">¿Listo?</b><span id="gn"></span></div><p id="gc" style="text-align:center">Siéntate cómodo y suelta los hombros. Si te mareas, para y respira normal.</p><button class="btn" id="gi" style="justify-self:center">Comenzar</button>`;
+    const paso=()=>{if(k>=e.n*cic){fin();return}const f=e.r[k%cic];$('#gt').textContent=f[0];const g=$('#gl');g.style.transitionDuration=f[1]+'s';g.style.transform=`scale(${f[2]})`;$('#gc').textContent=`Ciclo ${(k/cic|0)+1} de ${e.n}`;let n=f[1];$('#gn').textContent=n;iv=setInterval(()=>{n--;if(n>0)$('#gn').textContent=n;else clearInterval(iv)},1000);k++;t=setTimeout(()=>{clearInterval(iv);paso()},f[1]*1000)};
+    alSalir=()=>{clearTimeout(t);clearInterval(iv)};$('#gi').onclick=ev=>{if(k){alSalir();ve('calma',e.id);return}ev.currentTarget.textContent='Detener';paso()};return}
+  if(e.w){z.innerHTML=`<form class="pila"><label class="camp">1. ¿Qué me preocupa?<textarea required maxlength="600"></textarea></label><label class="camp">2. ¿Qué parte depende de mí?<textarea maxlength="600"></textarea></label><label class="camp">3. ¿Cuál es el paso más chico que puedo dar?<input type="text" id="pch" maxlength="180"></label><label class="fila"><input type="checkbox" id="pag"> Agregar ese paso a mis tareas de hoy</label><button class="btn" style="justify-self:start">Soltar la preocupación</button><p class="sua peq">Lo que escribas en 1 y 2 no se guarda: desaparece al soltarla.</p></form>`;
+    $('form',z).onsubmit=ev=>{ev.preventDefault();const p=$('#pch').value.trim();if(p&&$('#pag').checked)S.items.push({id:uid(),f:hoy(),x:p,t:'tarea',h:'',rep:''});guarda();fin()};return}
+  let i=0;const pin=()=>{z.innerHTML=`<p class="sua">Paso ${i+1} de ${e.p.length}</p><div class="barra"><i style="width:${(i+1)/e.p.length*100}%"></i></div><p style="font-size:1.3rem;min-height:5em">${neg(e.p[i])}</p><div class="fila"><button class="btn" id="ps">${i<e.p.length-1?'Siguiente':'Terminar'}</button>${i?'<button class="btn b" id="pa">Atrás</button>':''}</div>`;$('#ps').onclick=()=>{i++;i<e.p.length?pin():fin()};if(i)$('#pa').onclick=()=>{i--;pin()};$('#ps').focus({preventScroll:true})};pin()};
+
+// ===== Leyes: fichas en palabras simples. t = tema, k = palabras de búsqueda, l = [texto, número de ley] =====
+const LEY=[
+ {t:'Concejo',q:'¿Qué hace el Secretario Municipal?',k:'secretaria funciones ministro fe certificar actas atribuciones',a:'Dirige la secretaría administrativa del alcalde y del concejo. Es ministro de fe en todas las actuaciones municipales. También recibe y tramita las declaraciones de intereses y lleva el registro de las organizaciones comunitarias.',l:['Ley 18.695, artículo 20',18695]},
+ {t:'Concejo',q:'¿Cuántas sesiones ordinarias debe haber al mes?',k:'sesion ordinaria extraordinaria concejo mensual publica secreta grabar transmitir actas publicar',a:'Al menos tres al mes, en días hábiles. Las extraordinarias las convoca el alcalde o un tercio de los concejales. Las sesiones son públicas, salvo que dos tercios de los presentes acuerden que una sea secreta. Las públicas se transmiten y graban, y las actas se publican una vez aprobadas.',l:['Ley 18.695, artículo 84',18695]},
+ {t:'Concejo',q:'¿Cuál es el quórum para sesionar y para tomar acuerdos?',k:'quorum mayoria votacion empate acuerdo votar dirimir absoluta',a:'Para sesionar: la mayoría de los concejales en ejercicio, sin contar al alcalde. Para acordar: la mayoría absoluta de los asistentes, contando al alcalde, salvo que la ley pida otro quórum. Si hay empate se vota de nuevo. Si sigue, se cita a otra sesión dentro de tercer día. Si persiste, decide quien preside.',l:['Ley 18.695, artículo 86',18695]},
+ {t:'Concejo',q:'¿Quién preside si el alcalde no está?',k:'presidir ausencia alcalde reemplazo subrogar presidente concejal votacion',a:'El concejal presente que obtuvo la mayor votación individual en la elección respectiva, según lo determinado por el tribunal electoral regional. El secretario municipal, o quien lo subrogue, actúa como secretario del concejo.',l:['Ley 18.695, artículo 85',18695]},
+ {t:'Concejo',q:'¿Qué materias necesitan acuerdo del concejo?',k:'acuerdo concejo presupuesto patente alcohol subvencion inmueble derechos concesion plan comunal aprobar',a:'Entre otras: presupuesto municipal y plan comunal de desarrollo, derechos por servicios y permisos, compra, venta o arriendo de inmuebles municipales, subvenciones y patentes de alcoholes, previa consulta a las juntas de vecinos. La lista completa está en el artículo. El concejo puede bajar el presupuesto propuesto, pero no aumentarlo.',l:['Ley 18.695, artículo 65',18695]},
+ {t:'Concejo',q:'¿Qué plazo tiene el concejo para pronunciarse?',k:'plazo pronunciarse presupuesto diciembre octubre veinte dias alcalde propuesta silencio',a:'El alcalde presenta el presupuesto en la primera semana de octubre y el concejo debe pronunciarse antes del 15 de diciembre. En las demás materias que requieren acuerdo, tiene 20 días desde que se le da cuenta del requerimiento. Si no se pronuncia a tiempo, rige lo propuesto por el alcalde.',l:['Ley 18.695, artículo 82',18695]},
+ {t:'Concejo',q:'¿Qué información puede pedir un concejal?',k:'informacion concejal solicitar pedir respuesta alcalde quince dias fiscalizar',a:'Tiene derecho a ser informado plenamente por el alcalde sobre la marcha de la municipalidad, sin entorpecer la gestión. El alcalde debe responder en un máximo de 15 días. En casos calificados, el concejo puede prorrogar ese plazo por un tiempo razonable.',l:['Ley 18.695, artículo 87',18695]},
+ {t:'Concejo',q:'¿Cuánto es la dieta de un concejal?',k:'dieta concejal sueldo pago utm asistencia inasistencia viatico remuneracion',a:'Entre 7,8 y 15,6 UTM al mes. El concejo la fija cada año por dos tercios de sus miembros. Se paga completa si asiste a todas las sesiones del mes y baja en proporción a las inasistencias no justificadas. Hay una asignación anual de 7,8 UTM si asistió al menos al 75% de las sesiones del año anterior.',l:['Ley 18.695, artículo 88',18695]},
+ {t:'Municipio',q:'¿Cómo se reclama contra un acto ilegal del municipio?',k:'reclamo ilegalidad municipal corte apelaciones resolucion omision alcalde vecino',a:'Se reclama primero ante el alcalde, dentro de 30 días desde la publicación o notificación del acto, o desde el requerimiento si es una omisión. Si no responde en 15 días, se considera rechazado. Después hay 15 días para ir a la Corte de Apelaciones.',l:['Ley 18.695, reclamo de ilegalidad (artículo 151; 141 en algunas copias antiguas)',18695]},
+ {t:'Municipio',q:'¿Cómo se constituye una junta de vecinos?',k:'junta vecinos organizacion comunitaria deposito acta personalidad juridica certificado directorio objetar funcional',a:'La asamblea se hace ante un funcionario municipal designado, un oficial del Registro Civil o un notario. El acta se deposita en la Secretaría Municipal dentro de 30 días, y con ese depósito nace la personalidad jurídica. El secretario certifica en 3 días hábiles y puede objetar dentro de 30 días. La organización tiene 90 días para corregir. En comunas de más de 100.000 habitantes se necesitan 200 vecinos.',l:['Ley 19.418, artículos 7, 8 y 40',19418]},
+ {t:'Municipio',q:'¿Qué debe registrarse por la Ley del Lobby?',k:'lobby audiencia reunion regalo donativo viaje registro agenda publica gestor interes',a:'Las audiencias y reuniones sobre lobby o gestión de intereses particulares, los viajes hechos en ejercicio de la función y los donativos oficiales o protocolares. En los municipios obliga, entre otros, a alcaldes, concejales, directores de obras y secretarios municipales. No informar a tiempo se sanciona con multa de 10 a 30 UTM.',l:['Ley 20.730',20730]},
+ {t:'Transparencia',q:'¿En cuánto tiempo se responde una solicitud de transparencia?',k:'transparencia solicitud informacion publica plazo veinte dias habiles prorroga responder acceso',a:'En un máximo de 20 días hábiles desde que se recibe una solicitud que cumple los requisitos. De forma excepcional se puede prorrogar por otros 10 días hábiles, avisando antes del vencimiento y explicando por qué.',l:['Ley 20.285, artículo 14 de la Ley de Transparencia',20285]},
+ {t:'Transparencia',q:'¿Qué pasa si se niega o no se responde la información?',k:'amparo consejo transparencia denegar negar reclamo no responde informacion',a:'La persona puede pedir amparo ante el Consejo para la Transparencia dentro de 15 días desde la negativa, o desde que venció el plazo para responder.',l:['Ley 20.285, artículo 24 de la Ley de Transparencia',20285]},
+ {t:'Transparencia',q:'¿Qué hago si la solicitud afecta a otra persona?',k:'tercero oposicion datos personales derechos afectado carta certificada transparencia',a:'Hay que comunicarlo al tercero por carta certificada dentro de 2 días hábiles. Esa persona tiene 3 días hábiles para oponerse por escrito y con motivo. Si no se opone, se entiende que acepta.',l:['Ley 20.285, artículo 20 de la Ley de Transparencia',20285]},
+ {t:'Transparencia',q:'¿Cada cuánto se actualiza la transparencia activa?',k:'transparencia activa sitio web actualizar mensual publicar',a:'Al menos una vez al mes en el sitio electrónico.',l:['Ley 20.285, artículo 7 de la Ley de Transparencia',20285]},
+ {t:'Procedimiento',q:'¿Cómo se cuentan los días hábiles administrativos?',k:'dias habiles plazo contar sabado domingo festivo inhabil vencimiento calcular',a:'Se cuentan de lunes a viernes, sin sábados, domingos ni festivos, desde el día siguiente a la notificación o publicación. Si el último día es inhábil, el plazo pasa al siguiente día hábil. Puedes usar la calculadora de plazos de esta página.',l:['Ley 19.880, artículo 25',19880]},
+ {t:'Procedimiento',q:'¿Qué plazo hay para pedir reposición?',k:'recurso reposicion jerarquico impugnar apelar resolucion decreto cinco dias',a:'5 días hábiles ante el mismo órgano que dictó el acto. Contra los actos del alcalde no procede recurso jerárquico. La autoridad tiene hasta 30 días para resolver.',l:['Ley 19.880, artículo 59',19880]},
+ {t:'Procedimiento',q:'¿Cuánto puede durar un procedimiento administrativo?',k:'duracion seis meses procedimiento tramite demora silencio administrativo positivo negativo',a:'No más de 6 meses desde que empieza hasta la decisión final, salvo caso fortuito o fuerza mayor. Si la autoridad no resuelve en plazo, se puede invocar el silencio administrativo, que según el caso acepta o rechaza la solicitud.',l:['Ley 19.880, artículos 27, 64 y 65',19880]},
+ {t:'Mi trabajo',q:'¿Cuántos días de vacaciones tiene un funcionario municipal?',k:'vacaciones feriado legal dias funcionario municipal descanso antiguedad anos servicio',a:'15 días hábiles con menos de 15 años de servicio, 20 días con 15 años o más y menos de 20, y 25 días con 20 años o más. Se necesita haber cumplido un año de servicio.',l:['Ley 18.883, artículos 101 a 106',18883]},
+ {t:'Mi trabajo',q:'¿Cuántos días administrativos tengo?',k:'permiso administrativo seis dias goce remuneracion ausentarse sin sueldo',a:'Hasta 6 días hábiles por año calendario, con sueldo, por motivos particulares. También se puede pedir permiso sin sueldo por motivos particulares hasta por 3 meses en el año. Ambos requieren autorización.',l:['Ley 18.883, artículos 107 a 109',18883]},
+ {t:'Mi trabajo',q:'¿Qué pasa con mi sueldo si tengo licencia médica?',k:'licencia medica enfermedad reposo sueldo remuneracion salud',a:'Durante la licencia médica, el funcionario municipal sigue recibiendo el total de sus remuneraciones.',l:['Ley 18.883, artículo 110',18883]},
+ {t:'Mi trabajo',q:'¿Qué hago ante acoso laboral o maltrato?',k:'karin acoso laboral sexual violencia denuncia maltrato hostigamiento jefe sumario',a:'La Ley Karin obliga a prevenir, investigar y sancionar, y a proteger a quien denuncia. El municipio debe tener un protocolo. Si la denuncia involucra al alcalde, a un concejal o a una jefatura que depende directamente del alcalde, se informa a la Contraloría en 3 días hábiles y ella lleva el sumario.',l:['Ley 21.643',21643]},
+ {t:'Vida diaria',q:'Compré algo nuevo y salió malo, ¿qué puedo exigir?',k:'garantia legal consumidor producto malo falla cambio reparacion devolucion sernac tienda compra',a:'Tienes 6 meses desde que lo recibiste para elegir entre cambio, reparación o devolución de lo pagado. Guarda la boleta. Si la tienda no responde, reclama gratis en el SERNAC.',l:['Ley 19.496, del Consumidor',19496]},
+ {t:'Vida diaria',q:'¿Puedo arrepentirme de una compra por internet?',k:'retracto internet compra online arrepentirse devolver diez dias consumidor',a:'En general tienes 10 días desde que recibes el producto. Hay excepciones, y la tienda debe informarlas antes de la compra. Revisa las condiciones y no uses el producto si piensas devolverlo.',l:['Ley 19.496, del Consumidor',19496]},
+ {t:'Vida diaria',q:'Necesito un abogado y no puedo pagarlo',k:'abogado gratis asistencia judicial corporacion orientacion defensa juicio familia arriendo',a:'La Corporación de Asistencia Judicial atiende gratis a quienes cumplen sus requisitos. Muchas municipalidades también tienen orientación jurídica para vecinos.',l:null}];
+const plano=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,' ');
+const VACIAS=new Set('que como cual cuales cuanto cuantos cuando donde quien para por con sin una uno unos los las del der the hay puede puedo tengo tiene debe hacer hago ley leyes sobre esta este son ser mis'.split(' '));
+const raiz=w=>w.replace(/(es|s)$/,'').slice(0,6);
+function buscaLey(t){const W=plano(t).split(/\s+/).filter(w=>w.length>2&&!VACIAS.has(w)).map(raiz);if(!W.length)return[];
+  return LEY.map(f=>{const q=plano(f.q).split(/\s+/),k=plano(f.k+' '+f.t).split(/\s+/),a=plano(f.a+' '+(f.l?.[0]||'')).split(/\s+/),h=(L,w)=>L.some(x=>x.length>2&&(x.startsWith(w)||raiz(x)===w));let p=0;for(const w of W)p+=h(k,w)?3:h(q,w)?3:h(a,w)?1:0;return[p,f]}).filter(x=>x[0]>=Math.min(3,W.length)).sort((a,b)=>b[0]-a[0]).slice(0,6).map(x=>x[1])}
+const ligaLey=n=>`https://www.bcn.cl/leychile/navegar?idLey=${n}`;
+const ficha=(f,op)=>`<details class="caja" ${op?'open':''}><summary>${f.q}</summary><div class="pila"><p>${f.a}</p>${f.l?`<p class="peq"><b>Fuente legal:</b> <a href="${ligaLey(f.l[1])}" target="_blank" rel="noopener">${f.l[0]}</a></p>`:''}</div></details>`;
+function sumaPlazo(ini,n,hab){let d=deIso(ini);const lab=x=>x.getDay()%6&&!feriado(iso(x)),salt=[];if(!hab)return{d:mas(d,n),salt};
+  for(let k=0;k<n;){d=mas(d,1);if(d.getFullYear()>A1)return null;if(lab(d))k++;else if(d.getDay()%6)salt.push(iso(d))}return{d,salt}}
+V.leyes=m=>{
+  const T=[...new Set(LEY.map(f=>f.t))];
+  m.innerHTML=`<div class="pila"><h1>Consultas de leyes chilenas</h1><form class="caja az pila" id="fL"><label class="camp">Escribe tu pregunta con tus palabras<input type="search" id="lq" maxlength="200" placeholder="Por ejemplo: quórum para sesionar"></label><button class="btn" style="justify-self:start">Buscar respuesta</button></form><div id="res" class="pila" aria-live="polite"></div>
+  <section class="caja ve pila"><h2>Calculadora de plazos</h2><div class="dos"><label class="camp">Fecha de la notificación<input type="date" id="pF" min="${A0}-01-01" max="${A1}-12-31" value="${hoy()}"></label><label class="camp">Cantidad de días<input type="number" id="pN" min="1" max="365" value="20"></label></div><div class="fila" role="group" aria-label="Tipo de días"><button class="chip" data-h="1" aria-pressed="true">Días hábiles administrativos</button><button class="chip" data-h="0" aria-pressed="false">Días corridos</button></div><div id="pR" class="caja" aria-live="polite"></div></section>
+  <h2>Preguntas frecuentes</h2><div class="fila" id="tem" style="gap:8px">${T.map((t,i)=>`<button class="chip" data-t="${t}" aria-pressed="${!i}">${t}</button>`).join('')}</div><div id="fr" class="pila"></div>
+  <section class="caja am pila"><h2>Sitios oficiales</h2><div class="fila">${[['Ley Chile (BCN)','https://www.bcn.cl/leychile'],['Diario Oficial','https://www.diariooficial.interior.gob.cl'],['Contraloría','https://www.contraloria.cl'],['Consejo para la Transparencia','https://www.consejotransparencia.cl'],['ChileAtiende','https://www.chileatiende.gob.cl'],['SERNAC','https://www.sernac.cl']].map(x=>`<a class="btn b s" href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}</div></section>
+  <p class="sua peq">Orientación general, revisada en diciembre de 2026. Las leyes cambian: antes de certificar o decidir, confirma el texto vigente en Ley Chile o con la Dirección Jurídica.</p></div>`;
+  const tema=t=>{$('#fr').innerHTML=LEY.filter(f=>f.t===t).map(f=>ficha(f)).join('');$$('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};tema(T[0]);$$('[data-t]').forEach(b=>b.onclick=()=>tema(b.dataset.t));
+  $('#fL').onsubmit=e=>{e.preventDefault();const q=$('#lq').value.trim();if(!q)return;const R=buscaLey(q),g='https://www.google.com/search?q='+encodeURIComponent('site:bcn.cl/leychile '+q),c='https://claude.ai/new?q='+encodeURIComponent('Responde en español simple, según la ley chilena vigente. Cita la ley y el artículo, con enlace a bcn.cl/leychile, y dime si no estás seguro. Mi consulta: '+q);
+    $('#res').innerHTML=`<h2>${R.length?'Esto encontré':'No tengo una ficha para eso, pero puedes seguir aquí'}</h2>${R.map((f,i)=>ficha(f,!i)).join('')}<section class="caja pila"><h3>Buscar más sobre «${esc(q)}»</h3><div class="fila"><a class="btn a s" href="${esc(g)}" target="_blank" rel="noopener">Buscar en Ley Chile</a><a class="btn b s" href="${esc(c)}" target="_blank" rel="noopener">Preguntar a Claude</a></div><p class="peq sua">Claude es una inteligencia artificial, pide tener cuenta y puede equivocarse. No escribas nombres, RUT ni información reservada.</p></section>`;premio('ley',5,'Por investigar')};
+  let hab=1;const cal=()=>{const f=$('#pF').value,n=Math.floor(+$('#pN').value),R=$('#pR');if(!f||!(n>=1&&n<=365)||+f.slice(0,4)<A0||+f.slice(0,4)>A1){R.textContent='Elige una fecha entre 2026 y 2035 y de 1 a 365 días.';return}const r=sumaPlazo(f,n,hab);if(!r||r.d.getFullYear()>A1){R.textContent='El plazo termina después de 2035.';return}const fs=iso(r.d),w=!hab&&(!(r.d.getDay()%6)||feriado(fs));
+    R.innerHTML=`<p>El plazo vence el</p><h2>${fechaLarga(fs)}</h2><p class="peq">${hab?`Cuenta desde el día siguiente, sin sábados, domingos ni feriados.${r.salt.length?' Feriados que se saltó: '+r.salt.map(s=>`${feriado(s).n} (${+s.slice(8)} de ${MESES[+s.slice(5,7)-1]})`).join(', ')+'.':''} No considera feriados regionales ni suspensiones.`:`Cuenta todos los días desde el siguiente.${w?' Ese día es sábado, domingo o feriado: revisa si la norma lo pasa al hábil siguiente.':''}`}</p><button class="btn b s" id="pC" style="margin-top:10px">Anotar en mi calendario</button>`;
+    $('#pC').onclick=ev=>{S.items.push({id:uid(),f:fs,x:`Vence plazo de ${n} días ${hab?'hábiles':'corridos'} (desde el ${+f.slice(8)} de ${MESES[+f.slice(5,7)-1]})`,t:'tarea',h:'',rep:''});guarda();ev.target.disabled=true;aviso('Anotado en tu calendario')}};
+  $('#pF').onchange=$('#pN').oninput=cal;$$('[data-h]').forEach(b=>b.onclick=()=>{hab=+b.dataset.h;$$('[data-h]').forEach(x=>x.setAttribute('aria-pressed',x===b));cal()});cal()};
+
+// ===== Guías: infografías dibujadas paso a paso =====
+const X=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-family="Nunito,sans-serif" font-weight="800" font-size="11" fill="${LN}" ${o}>${t}</text>`;
+const R=(x,y,w,h,f='#fff',r=5,s=1.6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${LN}" stroke-width="${s}"/>`;
+const ray=(x,y,w,c='#c3d3df')=>`<path d="M${x} ${y}h${w}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;
+const foco=(x,y,w,h)=>`<rect x="${x-4}" y="${y-4}" width="${w+8}" height="${h+8}" rx="9" fill="none" stroke="#d2542c" stroke-width="4"/><g transform="translate(${x+w-7} ${y+h-4})"><path d="M0 0l5 21 5-6 7 10 5-4-7-9 8-2z" fill="#fff" stroke="${LN}" stroke-width="2.2" stroke-linejoin="round"/></g>`;
+const lam=c=>`<svg viewBox="0 0 320 200" aria-hidden="true">${c}</svg>`,vent=(t,c)=>lam(R(14,12,292,176,'#fff',9,2.2)+`<path d="M14 34h292" stroke="${LN}" stroke-width="1.600"/>`+[0,1,2].map(i=>`<circle cx="${26+i*11}" cy="23" r="3.500" fill="${['#f4b5a4','#f8df76','#a8d8a0'][i]}"/>`).join('')+X(66,27,t)+c);
+const clip=(x,y)=>`<path d="M${x} ${y+9}V${y+2}a4 4 0 0 1 8 0v10a6 6 0 0 1-12 0V${y+3}" fill="none" stroke="${LN}" stroke-width="2" stroke-linecap="round"/>`;
+const hoja=(x,y,t,c='#fff')=>`<path d="M${x} ${y}h22l9 9v31h-31z" fill="${c}" stroke="${LN}" stroke-width="1.800"/><path d="M${x+22} ${y}v9h9" fill="none" stroke="${LN}" stroke-width="1.800"/>`+X(x+15.5,y+29,t,'text-anchor="middle" style="font-size:9.5px"');
+const carp=(x,y,z)=>`<path d="M${x} ${y+6}h15l5-6h16v6h10v32h-46z" transform="translate(0 0)" fill="#f8df76" stroke="${LN}" stroke-width="1.800"/>${z?`<path d="M${x+23} ${y+6}v32" stroke="${LN}" stroke-width="4" stroke-dasharray="3 3"/>`:''}`;
+const bandeja=(h)=>vent('Correo',R(24,44,68,24,'#cfe5f7',9)+X(35,60,'Redactar')+[0,1,2].map(i=>X(28,88+i*18,['Recibidos','Enviados','Borradores'][i])).join('')+R(104,42,192,22,'#eef5f9',11)+X(118,57,'Buscar correo')+[0,1,2,3].map(i=>`<path d="M104 ${98+i*24}h192" stroke="#c3d3df"/>`+ray(108,85+i*24,44,LN)+ray(164,85+i*24,[110,84,120,96][i])).join('')+({redactar:foco(24,44,68,24),buscar:foco(104,42,192,22),fila:foco(104,76,186,20)}[h]||''));
+const nuevo=(h,o={})=>vent('Mensaje nuevo',X(26,52,'Para')+(o.para?X(58,52,o.para):'')+X(246,52,'CC  CCO')+`<path d="M24 60h272M24 84h272" stroke="#c3d3df"/>`+X(26,76,o.asunto||'Asunto')+(o.cuerpo?ray(28,102,180)+ray(28,118,220)+ray(28,134,120):X(26,104,'Escribe aquí tu mensaje','opacity=".55"'))+(o.adj?R(26,136,136,18,'#eef5f9',4)+X(32,149,o.adj):'')+R(24,160,60,21,'#a9d3f0',9)+X(37,174.500,'Enviar')+R(84,160,18,21,'#a9d3f0',5)+`<path d="M89 168h8l-4 5z" fill="${LN}"/>`+X(116,175,'A','style="font-size:14px"')+clip(142,162)+`<path d="M164 178l8-14 8 14z" fill="none" stroke="${LN}" stroke-width="2"/>`+({para:foco(24,40,140,16),cc:foco(243,40,48,16),asunto:foco(24,64,262,16),cuerpo:foco(24,90,250,62),enviar:foco(24,160,58,21),flecha:foco(84,160,18,21),clip:foco(133,159,20,23),drive:foco(161,159,22,23),adj:foco(26,136,136,18)}[h]||''));
+const correo=(h)=>vent('Correo recibido',`<circle cx="38" cy="54" r="11" fill="#a8d8a0" stroke="${LN}" stroke-width="1.600"/>`+X(56,52,'Oficina de Partes')+ray(58,62,60)+ray(28,84,230)+ray(28,98,190)+hoja(30,110,'PDF','#fdf0bf')+`<path d="M78 118v16M71 128l7 8 7-8M69 144h18" stroke="${LN}" stroke-width="2.400" fill="none"/>`+R(24,160,78,21,'#fff',10)+X(38,174.500,'Responder')+R(108,160,72,21,'#fff',10)+X(121,174.500,'Reenviar')+`<path d="M278 46v.1M278 53v.1M278 60v.1" stroke="${LN}" stroke-width="4" stroke-linecap="round"/>`+({responder:foco(24,160,78,21),reenviar:foco(108,160,72,21),bajar:foco(66,112,24,36),remite:foco(26,42,126,26)}[h]||''));
+const archivos=(h,t='Abrir',z=0)=>vent(t,[0,1,2].map(i=>X(26,58+i*22,['Escritorio','Descargas','Documentos'][i])).join('')+`<path d="M100 36v116" stroke="#c3d3df"/>`+carp(116,50,z)+hoja(184,48,'DOC','#cfe5f7')+hoja(242,48,'PDF','#fdf0bf')+X(z?108:122,106,z?'Actas.zip':'2026')+X(176,106,'Acta')+X(236,106,'Tabla')+R(116,162,96,19)+X(122,176,'Tabla.pdf')+R(236,161,56,21,'#a9d3f0')+X(264,175.500,'Abrir','text-anchor="middle"')+({carpeta:foco(22,64,72,20),archivo:foco(234,44,48,66),abrir:foco(236,161,56,21)}[h]||''));
+const menuz=(L,h,zip=1)=>lam((zip?carp(38,58,1)+X(30,114,'Actas.zip'):carp(38,58)+X(38,114,'Actas'))+R(118,24,178,20+L.length*26,'#fff',8,2)+L.map((t,i)=>X(132,48+i*26,t)).join('')+foco(124,33+h*26,162,21));
+const dialo=(h)=>vent('Extraer carpetas comprimidas',X(26,62,'Los archivos se guardarán en:')+R(26,70,178,22)+X(32,85,'Documentos\\Actas')+R(212,70,76,22,'#eef5f9')+X(250,85,'Examinar...','text-anchor="middle"')+R(26,106,14,14)+`<path d="M29 113l3 4 6-8" stroke="${LN}" stroke-width="2.200" fill="none"/>`+X(48,117,'Mostrar los archivos al terminar')+R(218,156,70,23,'#a9d3f0')+X(253,171.500,'Extraer','text-anchor="middle"')+({ruta:foco(212,70,76,22),ok:foco(218,156,70,23)}[h]||''));
+const flecha=(a,b,ta,tb)=>lam(a+`<path d="M136 96h44m-14-13 15 13-15 13" stroke="${LN}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+b+X(72,164,ta,'text-anchor="middle" style="font-size:13px"')+X(246,164,tb,'text-anchor="middle" style="font-size:13px"'));
+const gra=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${c}</g>`;
+const teclas=(L)=>lam(L.map((t,i)=>{const w=t.length>2?74:52,x=(320-L.reduce((a,z)=>a+(z.length>2?74:52)+26,-26))/2+L.slice(0,i).reduce((a,z)=>a+(z.length>2?74:52)+26,0);return R(x,72,w,54,'#fff',10,2.6)+`<path d="M${x+6} 118h${w-12}" stroke="#c3d3df" stroke-width="4" stroke-linecap="round"/>`+X(x+w/2,104,t,'text-anchor="middle" style="font-size:16px"')+(i<L.length-1?X(x+w+13,106,'+','text-anchor="middle" style="font-size:22px"'):'')}).join(''));
+const menu=(t,L,h)=>vent(t,L.map((x,i)=>R(40,46+i*32,240,25,i===h?'#cfe5f7':'#fff',7)+X(54,63+i*32,x)).join('')+foco(40,46+h*32,234,25));
+const globoT=(L,c='#fdf0bf')=>lam(R(26,28,268,136,c,18,2.4)+`<path d="M70 163l-8 24 34-24" fill="${c}" stroke="${LN}" stroke-width="2.400"/><path d="M68 161h30" stroke="${c}" stroke-width="5"/>`+L.map((t,i)=>X(160,72+i*26+(3-L.length)*13,t,'text-anchor="middle" style="font-size:16px"')).join(''));
+const GUIAS=[
+ {t:'Enviar un correo por Gmail',g:'Gmail',d:'Desde abrir el correo hasta apretar Enviar.',p:[[bandeja('redactar'),'Entra a <b>gmail.com</b> con tu cuenta. Arriba a la izquierda, haz clic en <b>Redactar</b>.'],[nuevo('para',{para:'jefatura@...'}),'En <b>Para</b>, escribe la dirección completa. Debe llevar una <b>@</b> y no tener espacios.'],[nuevo('asunto',{para:'jefatura@...',asunto:'Tabla sesión ordinaria'}),'En <b>Asunto</b>, resume el tema en pocas palabras.'],[nuevo('cuerpo',{para:'jefatura@...',asunto:'Tabla sesión ordinaria',cuerpo:1}),'En el espacio grande, escribe tu mensaje: saludo, lo que necesitas y despedida.'],[nuevo('enviar',{para:'jefatura@...',asunto:'Tabla sesión ordinaria',cuerpo:1}),'Revisa la dirección y haz clic en <b>Enviar</b>.'],[lam(R(26,74,268,48,'#34506e',10)+`<text x="44" y="103" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#fff">Mensaje enviado</text><text x="168" y="103" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#f8df76">Deshacer</text>`+foco(164,86,62,24)),'¿Te equivocaste? Durante unos segundos aparece <b>Deshacer</b> abajo a la izquierda.']],c:'En el celular: abre la app Gmail, toca <b>Redactar</b> abajo a la derecha, completa los mismos espacios y toca el <b>avión de papel</b> de arriba.'},
+ {t:'Adjuntar un archivo',g:'Gmail',d:'Para mandar un acta, una foto o un PDF.',p:[[nuevo('clip',{para:'jefatura@...',asunto:'Acta para revisión',cuerpo:1}),'Con el correo escrito, busca abajo el <b>clip</b>. Se llama <b>Adjuntar archivos</b>. Haz clic.'],[archivos('carpeta'),'Se abre una ventana. A la izquierda elige la <b>carpeta</b> donde guardaste el archivo.'],[archivos('archivo'),'Haz <b>un clic</b> sobre el archivo. Para elegir varios, mantén apretada la tecla <b>Ctrl</b>.'],[archivos('abrir'),'Haz clic en <b>Abrir</b>.'],[nuevo('adj',{para:'jefatura@...',asunto:'Acta para revisión',adj:'Tabla.pdf (240 KB)'}),'Espera a que el nombre del archivo aparezca abajo del mensaje, sin barra de carga.'],[nuevo('enviar',{para:'jefatura@...',asunto:'Acta para revisión',adj:'Tabla.pdf (240 KB)'}),'Ahora sí: haz clic en <b>Enviar</b>.']],c:'En el celular: toca el <b>clip</b> de arriba, elige <b>Adjuntar archivo</b> y busca en Descargas, Fotos o Drive.'},
+ {t:'Usar CC y CCO',g:'Gmail',d:'Para copiar a otras personas en un correo.',p:[[nuevo('cc'),'En un mensaje nuevo, mira a la derecha de Para. Haz clic en <b>CC</b> o en <b>CCO</b>.'],[globoT(['CC: con copia','Todos ven a quién','le llegó el correo']),'Usa <b>CC</b> para que alguien esté informado. Todos ven su dirección.'],[globoT(['CCO: copia oculta','Nadie ve esas','direcciones'],'#d3eccf'),'Usa <b>CCO</b> para escribir a muchos vecinos sin mostrar los correos de los demás.']],c:'Antes de usar <b>Responder a todos</b>, piensa si todos necesitan leer tu respuesta.'},
+ {t:'Responder y reenviar',g:'Gmail',d:'La diferencia y dónde está cada botón.',p:[[bandeja('fila'),'Haz clic en el correo para abrirlo.'],[correo('responder'),'<b>Responder</b> le contesta a la persona que te escribió. Los archivos adjuntos originales no se vuelven a mandar.'],[correo('reenviar'),'<b>Reenviar</b> manda ese correo a otra persona, con sus adjuntos. Tendrás que escribir la dirección en Para.'],[nuevo('enviar',{para:'juridico@...',asunto:'Fwd: Consulta vecino',cuerpo:1}),'Revisa lo que viene más abajo en la conversación antes de hacer clic en <b>Enviar</b>.']],c:'Al reenviar, borra los datos personales que la otra persona no necesita ver.'},
+ {t:'Programar un correo',g:'Gmail',d:'Escríbelo hoy y que salga mañana temprano.',p:[[nuevo('flecha',{para:'concejo@...',asunto:'Citación',cuerpo:1}),'Escribe el correo. Al lado de Enviar, haz clic en la <b>flechita</b>.'],[menu('Más opciones de envío',['Programar envío'],0),'Elige <b>Programar envío</b>.'],[menu('Programar envío',['Mañana por la mañana','Mañana por la tarde','Elegir fecha y hora'],2),'Elige un horario sugerido o tu propia <b>fecha y hora</b>, y confirma.']],c:'Los correos pendientes quedan en la carpeta <b>Programados</b>. Desde ahí puedes cancelarlos.'},
+ {t:'Encontrar un correo antiguo',g:'Gmail',d:'Sin revisar uno por uno.',p:[[bandeja('buscar'),'Haz clic en la barra <b>Buscar correo</b>, arriba. Escribe un nombre o una palabra y aprieta <b>Enter</b>.'],[globoT(['from:maria','has:attachment'],'#cfe5f7'),'Para afinar: <b>from:maria</b> muestra lo que envió María. <b>has:attachment</b> muestra solo los que traen archivos.'],[globoT(['after:2026/03/01','before:2026/04/01'],'#d3eccf'),'También puedes buscar por fechas. Este ejemplo muestra los correos de marzo de 2026.']],c:'Si no aparece, revisa <b>Spam</b> y <b>Papelera</b>. Los correos se borran de ahí después de 30 días.'},
+ {t:'Descargar un archivo adjunto',g:'Gmail',d:'Y saber dónde quedó guardado.',p:[[correo('remite'),'Abre el correo y confirma que conoces a <b>quien lo envía</b>.'],[correo('bajar'),'Pon el mouse sobre el archivo y haz clic en la <b>flecha hacia abajo</b>.'],[archivos('carpeta','Explorador de archivos'),'Abre el Explorador de archivos, que es la carpeta amarilla de la barra de abajo, y entra a <b>Descargas</b>.']],c:'Truco: aprieta <b>Ctrl + J</b> en Chrome o Edge para ver lo último que descargaste.'},
+ {t:'Enviar un archivo muy pesado',g:'Gmail',d:'Cuando Gmail dice que el archivo es muy grande.',p:[[globoT(['Más de 25 MB','no cabe como adjunto','en un Gmail personal']),'Un Gmail personal permite hasta <b>25 MB</b> en total. Si te pasas, Gmail ofrece enviar un <b>enlace de Drive</b>.'],[nuevo('drive',{para:'obras@...',asunto:'Planos',cuerpo:1}),'También puedes hacerlo tú: haz clic en el <b>triángulo de Drive</b> y elige o sube el archivo.'],[menu('Permisos del archivo',['Solo estas personas','Cualquiera con el enlace'],0),'Al enviar, Gmail puede preguntar quién lo verá. Elige <b>solo las personas del correo</b> cuando puedas.']],c:'No uses enlaces abiertos para documentos reservados o con datos personales. Sigue las reglas de informática del municipio.'},
+ {t:'Descomprimir una carpeta ZIP',g:'Computador',d:'Para abrir y editar lo que viene adentro.',p:[[archivos('carpeta','Explorador de archivos',1),'Abre el Explorador de archivos y entra a <b>Descargas</b>. La carpeta ZIP tiene un cierre dibujado.'],[menuz(['Abrir','Extraer todo...','Copiar'],1),'Haz clic con el <b>botón derecho</b> sobre la carpeta ZIP y elige <b>Extraer todo</b>.'],[dialo('ruta'),'Windows propone dónde guardarla. Si quieres otro lugar, haz clic en <b>Examinar</b>.'],[dialo('ok'),'Haz clic en <b>Extraer</b> y espera a que termine.'],[flecha(gra(26,40,2,carp(0,0,1)),gra(200,40,2,carp(0,0)),'Comprimida','Lista para usar'),'Trabaja en la <b>carpeta nueva</b>, la que no tiene cierre. Si editas dentro del ZIP, puedes perder los cambios.']],c:'Si pide una clave, te la debe dar quien envió el archivo. Si no esperabas ese ZIP, no lo abras.'},
+ {t:'Comprimir una carpeta en ZIP',g:'Computador',d:'Para mandar muchos archivos en uno solo.',p:[[flecha(gra(18,44,1.3,hoja(0,0,'DOC','#cfe5f7')+hoja(44,0,'PDF','#fdf0bf')),gra(200,40,2,carp(0,0)),'Tus archivos','Una carpeta'),'Junta todos los archivos en <b>una sola carpeta</b> y ponle un nombre claro.'],[menuz(['Abrir','Comprimir en...','Copiar'],1,0),'Clic con el <b>botón derecho</b> sobre ella. En Windows 11, elige <b>Comprimir en</b> y luego <b>Archivo ZIP</b>.'],[menuz(['Enviar a','Carpeta comprimida (en zip)'],1,0),'En Windows 10, o si no ves esa opción, elige <b>Enviar a</b> y luego <b>Carpeta comprimida (en zip)</b>.'],[nuevo('adj',{para:'archivo@...',asunto:'Actas de marzo',adj:'Actas.zip (3 MB)'}),'Aparece un archivo ZIP junto a la carpeta. <b>Adjúntalo</b> al correo como cualquier otro.']],c:'En algunos Windows 11 la opción se llama <b>Comprimir en archivo ZIP</b>.'},
+ {t:'Guardar un Word como PDF',g:'Computador',d:'Para que nadie lo cambie por accidente.',p:[[menu('Word',['Archivo','Inicio','Insertar'],0),'Con el documento abierto, haz clic en <b>Archivo</b>, arriba a la izquierda.'],[menu('Archivo',['Guardar','Guardar como','Imprimir'],1),'Elige <b>Guardar como</b> y la carpeta donde lo quieres.'],[menu('Tipo de archivo',['Documento de Word (.docx)','PDF (.pdf)'],1),'En el tipo de archivo, cambia Word por <b>PDF</b>.'],[flecha(gra(44,40,2.2,hoja(0,0,'DOC','#cfe5f7')),gra(212,40,2.2,hoja(0,0,'PDF','#fdf0bf')),'Para editar','Para enviar'),'Haz clic en <b>Guardar</b>. Ahora tienes dos archivos: el Word para corregir y el PDF para enviar.']],c:'Ponle un nombre fácil de encontrar, por ejemplo <b>2026-12-28 Acta sesión ordinaria</b>.'},
+ {t:'Sacar un pantallazo',g:'Computador',d:'Para mostrar un error o guardar algo de la pantalla.',p:[[teclas(['Win','Shift','S']),'Aprieta al mismo tiempo la tecla de <b>Windows</b>, <b>Shift</b> y la letra <b>S</b>. La pantalla se oscurece.'],[vent('Pantalla',`<rect x="60" y="56" width="190" height="96" fill="#fdf0bf" stroke="${LN}" stroke-width="2.500" stroke-dasharray="7 5"/>`+ray(80,82,120)+ray(80,102,150)+foco(230,136,16,12)),'Mantén apretado el mouse y <b>arrastra</b> para marcar lo que quieres copiar.'],[teclas(['Ctrl','V']),'Ve al correo o a Word y aprieta <b>Ctrl + V</b> para pegar la imagen.']],c:'Antes de enviarlo, revisa que no se vean claves, RUT ni datos de otras personas.'},
+ {t:'Reconocer un correo falso',g:'Seguridad',d:'Señales para no caer en una estafa.',p:[[correo('remite'),'Mira la <b>dirección completa</b> de quien escribe, no solo el nombre. Un banco no escribe desde un correo raro.'],[globoT(['¡URGENTE!','Su cuenta será','bloqueada hoy'],'#f9d8cc'),'Desconfía si te <b>apuran</b>, te asustan o te ofrecen un premio.'],[globoT(['Ingrese aquí su clave','y su número de tarjeta'],'#f9d8cc'),'Nunca entregues <b>claves, códigos ni tarjetas</b> por correo, WhatsApp o teléfono.'],[globoT(['No hagas clic.','Llama tú al número','oficial.'],'#d3eccf'),'Si tienes dudas, no abras el enlace ni el archivo. <b>Llama tú</b> al número oficial y avisa a informática.']],c:'Si alcanzaste a entregar una clave, cámbiala altiro desde el sitio oficial y llama a tu banco.'}];
+V.guias=(m,arg)=>{
+  if(arg==null){const G=[...new Set(GUIAS.map(g=>g.g))];m.innerHTML=`<div class="pila"><h1>Guías con dibujos</h1><p>Elige lo que necesitas hacer. Cada guía se puede imprimir.</p>${G.map(k=>`<h2>${k}</h2><div class="tarj">${GUIAS.map((g,i)=>g.g===k?`<button data-g="${i}"><h3>${g.t}</h3><p>${g.d}</p><span class="sua peq">${g.p.length} pasos</span></button>`:'').join('')}</div>`).join('')}</div>`;$$('[data-g]').forEach(b=>b.onclick=()=>ve('guias',+b.dataset.g));return}
+  const g=GUIAS[arg];m.innerHTML=`<div class="pila"><div class="fila noimp"><button class="btn b s" id="gv">Todas las guías</button><button class="btn a s" id="gp">Imprimir</button></div><div><h1>${g.t}</h1><p>${g.d}</p></div><div class="pasos">${g.p.map((p,i)=>`<section class="paso">${p[0]}<div><span class="num">${i+1}</span><p>${p[1]}</p></div></section>`).join('')}</div><p class="caja am">${g.c}</p><button class="btn v noimp" id="gl" style="justify-self:start">¡Lo logré!</button><p class="sua peq">Los dibujos son simplificados: los colores y el orden de los botones pueden variar un poco en tu pantalla.</p></div>`;
+  $('#gv').onclick=()=>regresa('guias');$('#gp').onclick=()=>{if(!enVista())window.print()};$('#gl').onclick=()=>{premio('guia'+arg,10,'¡Bravo!');cabecera();regresa('guias')}};
+
+V.musica=m=>{const g=(k,t,d)=>`<section class="caja ${k==='rel'?'am':'az'} pila"><h2>${t}</h2><p>${d}</p><ul class="lista">${PISTAS.map((p,i)=>p.k===k?`<li><span class="crece"><b>${p.n}</b><br><span class="sua peq">${p.d}</span></span><button class="btn s ${Son.on&&Son.pista===i?'v':'b'}" data-p="${i}">${Son.on&&Son.pista===i?'Pausar':'Tocar'}</button></li>`:'').join('')}</ul></section>`;
+  m.innerHTML=`<div class="pila"><h1>Música con aires de Italia</h1><div class="dos">${g('rel','Para relajarte','Mandolina, guitarra y acordeón.')}${g('con','Para concentrarte','Sonidos parejos que acompañan sin distraer.')}</div><label class="camp caja">Volumen<input type="range" id="vo" min="0" max="1" step=".05" value="${S.mus.vol}"></label><p class="sua">La música sigue sonando mientras usas el resto de la agenda. Son melodías propias de Pollito Capo.</p></div>`;
+  $$('[data-p]').forEach(b=>b.onclick=()=>{const i=+b.dataset.p;Son.on&&Son.pista===i?Son.para():Son.toca(i);ve('musica')});$('#vo').oninput=e=>{S.mus.vol=+e.target.value;Son.vol(S.mus.vol);guarda()}};
+// ===== Inicio =====
+(()=>{let u=null;try{u=lee(LS+'.sesion',sessionStorage)||lee(LS+'.sesion')}catch(e){}
+  if(u&&Object.hasOwn(cuentas(),u)){abre(u,!!lee(LS+'.sesion')&&!lee(LS+'.sesion',sessionStorage));S.vioIntro?dentro('dia'):intro(0)}else entrada();
+  let d=hoy();setInterval(()=>{if(S&&hoy()!==d){d=hoy();if(vista==='dia'&&document.body.className==='dentro'&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))ve('dia')}},6e4);
+  if('serviceWorker'in navigator&&location.protocol==='https:'&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+</script></body></html>
